@@ -7,8 +7,6 @@ import { ArrowUpRight, Award, MapPin } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { EducationLink } from "@/lib/types";
 import {
-  MaskedTextReveal,
-  ScrollDriftHeading,
   ScrollCardReveal,
   SpotlightSurface,
 } from "@/components/motion/EditorialMotion";
@@ -111,13 +109,11 @@ export default function Educations() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Sticky Header */}
           <div className="lg:col-span-4 lg:sticky lg:top-20 space-y-2">
-            <ScrollDriftHeading direction="left" distance={16}>
-              <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
-                {t.educations.section}
-              </div>
-            </ScrollDriftHeading>
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
+              {t.educations.section}
+            </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground leading-tight">
-              <MaskedTextReveal lines={["Timeline &", "credentials"]} stagger={0.09} />
+              Timeline &amp; credentials
             </h2>
             <p className="text-sm text-muted leading-relaxed pt-2">
               Academic coursework, verified Cisco data certificates, and co-op engineering experience.

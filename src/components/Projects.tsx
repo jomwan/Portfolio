@@ -16,8 +16,6 @@ import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { Project } from "@/lib/types";
 import {
-  MaskedTextReveal,
-  ScrollDriftHeading,
   ScrollCardReveal,
   SpotlightSurface,
 } from "@/components/motion/EditorialMotion";
@@ -413,13 +411,11 @@ export default function Projects() {
         {/* Section Heading + Filter Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-border">
           <div className="space-y-2">
-            <ScrollDriftHeading direction="right" distance={18}>
-              <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
-                Selected Index · 01 — 07
-              </div>
-            </ScrollDriftHeading>
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
+              Selected Index · 01 — 07
+            </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">
-              <MaskedTextReveal lines={["Case-Study Ledger"]} />
+              Case-Study Ledger
             </h2>
           </div>
 

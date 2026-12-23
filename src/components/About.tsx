@@ -4,28 +4,12 @@ import { STATS } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
   FadeIn,
-  MaskedTextReveal,
-  ScrubTextReveal,
-  ScrollDriftHeading,
-  ClipRevealBlock,
   ScrollCardReveal,
   NumberTicker,
 } from "@/components/motion/EditorialMotion";
 
 export default function About() {
   const { t } = useLanguage();
-
-  const emphasizeWords = [
-    "ICT",
-    "3.56",
-    "4.00",
-    "HTZKKL",
-    "multi-tenant",
-    "asynchronous",
-    "Database",
-    "Engineering",
-    "data",
-  ];
 
   return (
     <section
@@ -37,23 +21,20 @@ export default function About() {
           {/* Narrow Left Margin Column: Chapter + Unboxed Fact Sheet */}
           <FadeIn className="lg:col-span-4 space-y-8">
             <div className="space-y-2">
-              <ScrollDriftHeading direction="left" distance={16}>
-                <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
-                  {t.about.section}
-                </div>
-              </ScrollDriftHeading>
+              <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
+                {t.about.section}
+              </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.028em] text-foreground leading-tight">
-                <MaskedTextReveal
-                  lines={["Engineering notes", "& background"]}
-                  stagger={0.09}
-                />
+                Engineering notes &amp; background
               </h2>
             </div>
 
             <dl className="divide-y divide-border border-y border-border text-sm">
               {STATS.map((stat, idx) => {
                 const numericVal = parseFloat(stat.value);
-                const decimals = stat.value.includes(".") ? stat.value.split(".")[1]?.length || 0 : 0;
+                const decimals = stat.value.includes(".")
+                  ? stat.value.split(".")[1]?.length || 0
+                  : 0;
                 return (
                   <ScrollCardReveal key={stat.labelKey} index={idx} y={10}>
                     <div className="py-3.5 px-2 -mx-2 rounded flex items-baseline justify-between gap-4 hover:bg-accent-soft transition-colors">
@@ -81,27 +62,21 @@ export default function About() {
             </dl>
           </FadeIn>
 
-          {/* Wide Right Essay Column: Word-by-word scroll-scrubbed reading */}
-          <div className="lg:col-span-8 space-y-8">
-            <ScrubTextReveal
-              text={t.about.desc1}
-              emphasizeWords={emphasizeWords}
-              className="text-lg sm:text-[22px] text-foreground leading-[1.6] font-normal tracking-[-0.012em]"
-            />
+          {/* Wide Right Essay Column: Crisp instant-read narrative */}
+          <FadeIn delay={0.05} className="lg:col-span-8 space-y-8">
+            <p className="text-lg sm:text-[21px] text-foreground leading-[1.6] font-normal tracking-[-0.012em]">
+              {t.about.desc1}
+            </p>
 
             {t.about.desc2 && (
-              <ClipRevealBlock delay={0.06}>
-                <p className="text-[15px] text-muted leading-[1.78] max-w-2xl">
-                  {t.about.desc2}
-                </p>
-              </ClipRevealBlock>
+              <p className="text-[15px] text-muted leading-[1.78] max-w-2xl">
+                {t.about.desc2}
+              </p>
             )}
 
-            <ClipRevealBlock delay={0.1}>
-              <blockquote className="pl-5 border-l-2 border-secondary font-serif-editorial italic text-2xl sm:text-[26px] text-foreground leading-snug max-w-2xl">
-                {t.about.quote}
-              </blockquote>
-            </ClipRevealBlock>
+            <blockquote className="pl-5 border-l-2 border-secondary font-serif-editorial italic text-2xl sm:text-[26px] text-foreground leading-snug max-w-2xl">
+              {t.about.quote}
+            </blockquote>
 
             <div className="pt-6 border-t border-border space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
@@ -121,7 +96,7 @@ export default function About() {
                 ))}
               </div>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

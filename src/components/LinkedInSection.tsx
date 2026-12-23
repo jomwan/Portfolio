@@ -6,8 +6,6 @@ import Image from "next/image";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { LINKEDIN_PROFILE } from "@/lib/linkedin-posts";
 import {
-  MaskedTextReveal,
-  ScrollDriftHeading,
   ScrollCardReveal,
   SpotlightSurface,
 } from "@/components/motion/EditorialMotion";
@@ -26,13 +24,11 @@ export default function LinkedInSection() {
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-border mb-10">
           <div className="space-y-2">
-            <ScrollDriftHeading direction="right" distance={18}>
-              <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
-                {t.activity.section}
-              </div>
-            </ScrollDriftHeading>
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
+              {t.activity.section}
+            </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">
-              <MaskedTextReveal lines={["Field notes & updates"]} />
+              Field notes &amp; updates
             </h2>
           </div>
           <p className="text-sm text-muted max-w-md md:text-right">

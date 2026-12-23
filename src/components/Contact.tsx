@@ -5,11 +5,6 @@ import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { SOCIAL_LINKS_FULL, PERSONAL } from "@/lib/constants";
-import {
-  MaskedTextReveal,
-  ScrollDriftHeading,
-  ClipRevealBlock,
-} from "@/components/motion/EditorialMotion";
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -29,24 +24,17 @@ export default function Contact() {
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-14 border-b border-white/12">
           <div className="lg:col-span-8 space-y-4">
-            <ScrollDriftHeading direction="left" distance={16}>
-              <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#60A5FA]">
-                {t.contact.section}
-              </div>
-            </ScrollDriftHeading>
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#60A5FA]">
+              {t.contact.section}
+            </div>
 
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-white">
-              <MaskedTextReveal
-                lines={["Open to data & software", "engineering roles."]}
-                stagger={0.09}
-              />
+              Open to data &amp; software engineering roles.
             </h2>
 
-            <ClipRevealBlock delay={0.12}>
-              <p className="text-white/65 text-sm sm:text-base leading-[1.7] max-w-xl">
-                {t.contact.subtitle}
-              </p>
-            </ClipRevealBlock>
+            <p className="text-white/65 text-sm sm:text-base leading-[1.7] max-w-xl">
+              {t.contact.subtitle}
+            </p>
           </div>
 
           <div className="lg:col-span-4 flex flex-col gap-2.5">
