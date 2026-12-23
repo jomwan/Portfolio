@@ -1,26 +1,46 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  DM_Sans,
+  Newsreader,
+  DM_Mono,
+} from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import { AppProvider } from "@/context/AppContext";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { CommandPalette } from "@/components/CommandPalette";
 
-const inter = Inter({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-bricolage",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Jom | Portfolio — Data Engineer & Analyst",
+  title: "Sai Swam Wan Hline (Jom) — Data & Software Engineer",
   description:
-    "Portfolio of Sai Swam Wan Hline (Jom) — ICT student at Rangsit University specializing in data engineering, database design, and simulation algorithms.",
+    "Portfolio of Sai Swam Wan Hline (Jom) — ICT student at Rangsit University and Software Engineering Intern specializing in data engineering, databases, and intelligent systems.",
   keywords: [
     "portfolio",
     "data engineer",
@@ -35,7 +55,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Sai Swam Wan Hline" }],
   openGraph: {
     type: "website",
-    title: "Jom | Portfolio — Data Engineer & Analyst",
+    title: "Sai Swam Wan Hline (Jom) — Portfolio",
     description:
       "Relational databases, data engineering pipelines, and simulation algorithms — built by Jom.",
     siteName: "Jom Portfolio",
@@ -43,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jom | Portfolio",
+    title: "Sai Swam Wan Hline (Jom)",
     description:
       "Relational databases, data engineering pipelines, and simulation algorithms — built by Jom.",
   },
@@ -59,23 +79,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
+        className={`${bricolageGrotesque.variable} ${dmSans.variable} ${newsreader.variable} ${dmMono.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           enableColorScheme={false}
           disableTransitionOnChange
         >
           <AppProvider>
             <LanguageProvider>
-              <NeuralBackground />
-              <CustomCursor />
-              <div className="noise" />
-              {children}
+              <SmoothScrollProvider>
+                {children}
+                <CommandPalette />
+              </SmoothScrollProvider>
             </LanguageProvider>
           </AppProvider>
         </ThemeProvider>

@@ -1,95 +1,176 @@
 @import "tailwindcss";
 
+/* =========================================================
+   INTERACTIVE DATA & SYSTEMS DESK — DAYLIGHT BLUEPRINT
+   Off-white drafting paper (#F6F7F4) ↔ Charcoal Slate (#0F1216)
+   Accents: Drafting Blue (#2563EB) + Warm Amber (#C26D1F)
+   Zero neon glows, zero heavy shadows, crisp architectural rules
+   ========================================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --primary: #6366f1;
-  --secondary: #8b5cf6;
-  --accent: #a78bfa;
+  --background: #f6f7f4;
+  --background-alt: #eceee8;
+  --surface: #ffffff;
+  --surface-elevated: #fafbf9;
+  --foreground: #14171a;
+  --muted: #4f565f;
+  --subtle: #747c86;
+  --border: rgba(20, 23, 26, 0.11);
+  --border-strong: rgba(20, 23, 26, 0.22);
+  --primary: #14171a;
+  --primary-fg: #f6f7f4;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --secondary: #c26d1f;
+  --secondary-soft: rgba(194, 109, 31, 0.09);
+  --grid-line: rgba(20, 23, 26, 0.045);
 }
 
 .dark {
-  --background: #0a0a0f;
-  --foreground: #e4e4e7;
+  --background: #0f1216;
+  --background-alt: #141920;
+  --surface: #161b22;
+  --surface-elevated: #1d232c;
+  --foreground: #eceff4;
+  --muted: #9aa3b0;
+  --subtle: #6e7784;
+  --border: rgba(236, 239, 244, 0.1);
+  --border-strong: rgba(236, 239, 244, 0.2);
+  --primary: #eceff4;
+  --primary-fg: #0f1216;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --secondary: #e89b4c;
+  --secondary-soft: rgba(232, 155, 76, 0.12);
+  --grid-line: rgba(236, 239, 244, 0.035);
 }
 
-@theme {
+@theme inline {
   --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
+  --color-primary-fg: var(--primary-fg);
   --color-accent: var(--accent);
-  
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
+  --color-secondary: var(--secondary);
+
+  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", "DM Sans", sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
 }
 
 @layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
-    overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 }
 
 @layer utilities {
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+
+  /* Subtle drafting-paper grid for the hero desk area only */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Clean ink emphasis for i18n highlighted words */
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-linear-to-br from-primary via-secondary to-accent;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
-  
+
+  /* Crisp notebook surface — flat hairline border, zero blur slop */
+  .editorial-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .frosted-pill {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  /* Backwards-compatible classes for existing simulators */
   .glass {
-    @apply bg-linear-to-br from-white/[0.08] to-transparent border border-white/[0.05] backdrop-blur-2xl shadow-[inset_0_0_30px_rgba(255,255,255,0.02),0_20px_50px_rgba(0,0,0,0.3)];
+    background-color: var(--surface);
+    border: 1px solid var(--border);
   }
 
-  :root:not(.dark) .glass {
-    @apply bg-white/40 border-black/[0.05] shadow-[0_8px_32px_rgba(0,0,0,0.05)];
-  }
-  
   .glass-hover {
-    @apply hover:from-white/[0.12] hover:border-white/[0.1] hover:shadow-[inset_0_0_40px_rgba(255,255,255,0.05),0_30px_60px_rgba(0,0,0,0.4)] transition-all duration-500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
-  :root:not(.dark) .glass-hover {
-    @apply hover:bg-white/60 hover:shadow-[0_12px_40px_rgba(0,0,0,0.1)];
+  .glass-hover:hover {
+    border-color: var(--border-strong);
   }
 }
 
-/* Noise overlay */
-.noise {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Custom selection */
 ::selection {
-  background: #6366f1;
-  color: #fff;
+  background: var(--accent);
+  color: #ffffff;
 }
 
-/* Custom scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
+::-webkit-scrollbar {
   width: 6px;
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.02);
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.3);
-  border-radius: 10px;
-  transition: background 0.3s ease;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.5);
+
+::-webkit-scrollbar-track {
+  background: var(--background);
 }
 
-/* Firefox scrollbar */
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(99, 102, 241, 0.3) rgba(255, 255, 255, 0.02);
+  scrollbar-color: var(--border-strong) transparent;
 }

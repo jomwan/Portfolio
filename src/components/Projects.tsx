@@ -1,33 +1,42 @@
 "use client";
 
+import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Globe, Database, Cpu, TrendingUp, BarChart3, ArrowRight, ShieldCheck, Eye, ChevronDown } from "lucide-react";
-import { useState } from "react";
-import { useLanguage } from "@/lib/i18n/LanguageContext";
+import {
+  Database,
+  Cpu,
+  ShieldCheck,
+  Eye,
+  ArrowUpRight,
+  Play,
+  Code,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { Project } from "@/lib/types";
-
-const getIconUrl = (slug: string) => {
-  switch (slug) {
-    case "snowflake": return "https://cdn.simpleicons.org/snowflake/29B5E8";
-    case "powerbi": return "https://raw.githubusercontent.com/microsoft/PowerBI-Icons/main/SVG/Power-BI.svg";
-    case "tableau": return "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/tableau-icon.svg";
-    case "excel": return "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/microsoft-excel.svg";
-    case "matplotlib": return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg";
-    case "spark": return "https://api.iconify.design/logos:apache-spark.svg";
-    case "huggingface": return "https://api.iconify.design/logos:hugging-face-icon.svg";
-    case "databricks": return "https://cdn.simpleicons.org/databricks/FF3621";
-    default: return `https://skillicons.dev/icons?i=${slug}`;
-  }
-};
+import {
+  MaskedTextReveal,
+  ScrollDriftHeading,
+  ScrollCardReveal,
+  SpotlightSurface,
+} from "@/components/motion/EditorialMotion";
 
 export const projects: Project[] = [
   {
     id: "intranet",
     title: "School Intranet: Multi-Tenant Academic Platform",
     desc: "An enterprise school management intranet engineered for multi-tenant data isolation, featuring an asynchronous persistence layer with Async SQLAlchemy 2.0 and PostgreSQL (asyncpg), dynamic custom attributes, bilingual i18n support (EN/MM), and automated Telegram & Viber alerts.",
-    tech: ["FastAPI", "Async SQLAlchemy 2.0", "PostgreSQL (asyncpg)", "Next.js", "Astral uv", "Alembic", "Docker", "i18n"],
+    tech: [
+      "FastAPI",
+      "Async SQLAlchemy 2.0",
+      "PostgreSQL (asyncpg)",
+      "Next.js",
+      "Astral uv",
+      "Alembic",
+      "Docker",
+      "i18n",
+    ],
     icons: ["py", "fastapi", "postgres", "nextjs", "docker", "git"],
     live: "/internship",
     github: "https://github.com/jomwan",
@@ -37,29 +46,36 @@ export const projects: Project[] = [
       { label: "Persistence Layer", value: "Async SQLAlchemy 2.0" },
       { label: "Database Driver", value: "PostgreSQL (asyncpg)" },
       { label: "Multi-Tenancy", value: "Row-Level Scoped" },
-      { label: "Dependency Tool", value: "Astral uv" }
+      { label: "Dependency Tool", value: "Astral uv" },
     ],
-    icon: <Database size={20} />,
+    icon: <Database size={16} />,
     featured: true,
     tags: ["Enterprise Platform", "Database Systems", "Full-Stack"],
     architecture: [
       {
         title: "Multi-Tenant Isolation & Asyncpg",
         desc: "Enforces strict school_id row-level tenant boundary scoping across all queries using Async SQLAlchemy 2.0 and non-blocking asyncpg connections.",
-        type: "database"
+        type: "database",
       },
       {
         title: "Full-Stack Bilingual i18n & Webhooks",
         desc: "Coordinates English & Myanmar Unicode translations with localized schema fields, automated Telegram/Viber bot webhooks, and A4 printable dossiers.",
-        type: "pipeline"
-      }
-    ]
+        type: "pipeline",
+      },
+    ],
   },
   {
     id: "auravision",
     title: "AuraVision: Advanced Assistive Vision System (SmartAV)",
     desc: "A real-time assistive technology for visually impaired users. Leverages AI-driven Computer Vision (YOLOE-26N-seg, FaceNet) and LlamaIndex RAG over ChromaDB to provide environmental awareness, hazard tracking, and temporal spatial memory.",
-    tech: ["FastAPI", "Gemini 3 Flash", "LlamaIndex", "ChromaDB", "Computer Vision", "Real-time Processing"],
+    tech: [
+      "FastAPI",
+      "Gemini 3 Flash",
+      "LlamaIndex",
+      "ChromaDB",
+      "Computer Vision",
+      "Real-time Processing",
+    ],
     icons: ["py", "fastapi", "huggingface", "git"],
     live: "/projects/auravision/demo",
     github: "https://github.com/TayZa9/SmartAV",
@@ -69,29 +85,34 @@ export const projects: Project[] = [
       { label: "Spatial Awareness", value: "98.4% Acc." },
       { label: "RAG Recall Speed", value: "<150ms" },
       { label: "Neural Model", value: "YOLOE + FaceNet" },
-      { label: "Memory Retention", value: "Temporal Vector" }
+      { label: "Memory Retention", value: "Temporal Vector" },
     ],
-    icon: <Eye size={20} />,
+    icon: <Eye size={16} />,
     featured: true,
     tags: ["Computer Vision", "RAG & LLMs", "Assistive AI"],
     architecture: [
       {
         title: "Environmental Perception Engine",
         desc: "Performs low-latency object detection, segmentation, and face recognition via optimized local models to track spatial hazards and landmarks.",
-        type: "model"
+        type: "model",
       },
       {
         title: "Temporal-Spatial Memory (RAG)",
         desc: "Constructs a vector space representing the user's historical movements and observed surroundings, queried via LlamaIndex RAG over ChromaDB.",
-        type: "pipeline"
-      }
-    ]
+        type: "pipeline",
+      },
+    ],
   },
   {
     id: "golf",
     title: "golf-bookr: Schema & Reservation Engine",
     desc: "An interactive reservation platform designed with a highly optimized database schema, managing real-time booking availability, relational user associations, and robust transaction concurrency.",
-    tech: ["Relational DB", "SQL / State Management", "JavaScript", "Data Integrity"],
+    tech: [
+      "Relational DB",
+      "SQL / State Management",
+      "JavaScript",
+      "Data Integrity",
+    ],
     icons: ["mysql", "sqlite", "js", "git"],
     live: "https://github.com/jomwan/golf-bookr",
     github: "https://github.com/jomwan/golf-bookr",
@@ -101,23 +122,23 @@ export const projects: Project[] = [
       { label: "Database Design", value: "Relational" },
       { label: "Concurrency Control", value: "Transaction-safe" },
       { label: "Search Optimization", value: "Indexed Querying" },
-      { label: "State Synchronization", value: "Real-time" }
+      { label: "State Synchronization", value: "Real-time" },
     ],
-    icon: <Database size={20} />,
+    icon: <Database size={16} />,
     featured: true,
     tags: ["Database Design", "Data Systems"],
     architecture: [
       {
         title: "Relational Database Schema",
         desc: "Designed structured tables with primary/foreign key relationships and appropriate constraints to model course inventory, users, and bookings.",
-        type: "database"
+        type: "database",
       },
       {
         title: "Transaction Concurrency",
         desc: "Implemented atomic slot validation logic to prevent race conditions and dual-bookings during high-traffic booking windows.",
-        type: "pipeline"
-      }
-    ]
+        type: "pipeline",
+      },
+    ],
   },
   {
     id: "tiktok",
@@ -133,29 +154,34 @@ export const projects: Project[] = [
       { label: "Modeling Paradigm", value: "Agent-Based" },
       { label: "Data Structure", value: "Network Graph" },
       { label: "Data Pipeline", value: "Pandas" },
-      { label: "Simulation Speed", value: "Optimized" }
+      { label: "Simulation Speed", value: "Optimized" },
     ],
-    icon: <Cpu size={20} />,
+    icon: <Cpu size={16} />,
     featured: false,
     tags: ["Data Modeling", "Simulation"],
     architecture: [
       {
         title: "Agent-Based Engine",
         desc: "Constructed dynamic behavioral state machines for individual user agents to simulate content consumption and sharing patterns.",
-        type: "model"
+        type: "model",
       },
       {
         title: "Network Graph Analysis",
         desc: "Analyzed network clustering, information cascades, and virality thresholds using directed graph structures in NetworkX.",
-        type: "analytics"
-      }
-    ]
+        type: "analytics",
+      },
+    ],
   },
   {
     id: "hdfs",
     title: "HDFS: Distributed Storage Explorer",
     desc: "An interactive web framework integration designed to visualize, manage, and interact with HDFS components, simulating distributed data operations.",
-    tech: ["Distributed Systems", "JSON Replication", "JavaScript", "Storage Simulation"],
+    tech: [
+      "Distributed Systems",
+      "JSON Replication",
+      "JavaScript",
+      "Storage Simulation",
+    ],
     icons: ["html", "css", "js"],
     live: "https://github.com/jomwan/HDFS",
     github: "https://github.com/jomwan/HDFS",
@@ -165,23 +191,23 @@ export const projects: Project[] = [
       { label: "Storage Architecture", value: "Distributed" },
       { label: "Simulation State", value: "Multi-Node" },
       { label: "Replication Factor", value: "3x Simulated" },
-      { label: "Data Visualizer", value: "Real-time Node" }
+      { label: "Data Visualizer", value: "Real-time Node" },
     ],
-    icon: <Database size={20} />,
+    icon: <Database size={16} />,
     featured: false,
     tags: ["Data Engineering", "Distributed Systems"],
     architecture: [
       {
         title: "Distributed Replication Model",
         desc: "Simulated HDFS chunk division, block replication across multiple DataNodes, and automatic failover handling mechanisms.",
-        type: "storage"
+        type: "storage",
       },
       {
         title: "Analytical Operations Panel",
         desc: "Created a visual simulation mapping client read/write operations to Active/Standby NameNodes and corresponding DataNode maps.",
-        type: "database"
-      }
-    ]
+        type: "database",
+      },
+    ],
   },
   {
     id: "fraud",
@@ -197,29 +223,36 @@ export const projects: Project[] = [
       { label: "Target Metric", value: "F1-Score / Precision" },
       { label: "Data Pipeline", value: "Feature Scaled" },
       { label: "Classification", value: "Supervised ML" },
-      { label: "Model Type", value: "Anomaly Ensemble" }
+      { label: "Model Type", value: "Anomaly Ensemble" },
     ],
-    icon: <ShieldCheck size={20} />,
+    icon: <ShieldCheck size={16} />,
     featured: false,
     tags: ["Machine Learning", "Data Science"],
     architecture: [
       {
         title: "ML Training Pipeline",
         desc: "Constructed complete data pipelines from raw financial ingestion to feature engineering, SMOTE oversampling, and scaling.",
-        type: "pipeline"
+        type: "pipeline",
       },
       {
         title: "Anomaly Ensemble",
         desc: "Developed and tuned Isolation Forest and Random Forest classifiers to maximize precision and recall under extreme class imbalance.",
-        type: "model"
-      }
-    ]
+        type: "model",
+      },
+    ],
   },
   {
     id: "databricks-fraud",
     title: "Databricks-Fraud: Distributed Transaction Anomaly Pipeline",
     desc: "A cloud-native, distributed fraud detection system engineered on Databricks. Implements a Medallion Lakehouse architecture using Spark Structured Streaming and Delta Lake, featuring automated model tracking and lifecycle management through MLflow.",
-    tech: ["Databricks", "Apache Spark", "Delta Lake", "MLflow", "PySpark", "Machine Learning"],
+    tech: [
+      "Databricks",
+      "Apache Spark",
+      "Delta Lake",
+      "MLflow",
+      "PySpark",
+      "Machine Learning",
+    ],
     icons: ["py", "spark", "databricks", "git"],
     live: "https://github.com/jomwan/databrick-fraud-detection",
     github: "https://github.com/jomwan/databrick-fraud-detection",
@@ -229,197 +262,386 @@ export const projects: Project[] = [
       { label: "Infrastructure", value: "Databricks Cloud" },
       { label: "Storage Layout", value: "Delta Lake (Medallion)" },
       { label: "ML Lifecycle", value: "MLflow Registry" },
-      { label: "Engine", value: "PySpark Streaming" }
+      { label: "Engine", value: "PySpark Streaming" },
     ],
-    icon: <ShieldCheck size={20} />,
+    icon: <ShieldCheck size={16} />,
     featured: false,
     tags: ["Cloud Data Lake", "Data Engineering", "Machine Learning"],
     architecture: [
       {
         title: "Medallion Lakehouse Structure",
         desc: "Ingests raw JSON transactions into Bronze Delta tables, runs validations and joins to form Silver cleaned tables, and aggregates fraud KPI dimensions into Gold analytics tables.",
-        type: "pipeline"
+        type: "pipeline",
       },
       {
         title: "Distributed MLflow Pipeline",
         desc: "Uses PySpark for parallel feature preprocessing and model training, logging metrics and registering the champion model inside the Databricks MLflow workspace.",
-        type: "model"
-      }
-    ]
-  }
+        type: "model",
+      },
+    ],
+  },
+];
+
+/* Metadata shared with /projects/[id] case-study pages */
+export interface ProjectBrandMeta {
+  shortTitle: string;
+  accent: string;
+  posterInk: string;
+  posterSlogan: string;
+  layout: "top-band" | "left-band" | "overlay";
+  year: string;
+  category: "systems" | "data" | "ai";
+  hasSandbox: boolean;
+}
+
+export const VORTEX_META: Record<string, ProjectBrandMeta> = {
+  intranet: {
+    shortTitle: "School Intranet ERP",
+    accent: "#2563EB",
+    posterInk: "#FFFFFF",
+    posterSlogan: "Multi-tenant academic ERP",
+    layout: "top-band",
+    year: "2026",
+    category: "systems",
+    hasSandbox: false,
+  },
+  auravision: {
+    shortTitle: "AuraVision (SmartAV)",
+    accent: "#2563EB",
+    posterInk: "#FFFFFF",
+    posterSlogan: "Spatial AI built for sight",
+    layout: "top-band",
+    year: "2026",
+    category: "ai",
+    hasSandbox: true,
+  },
+  golf: {
+    shortTitle: "golf-bookr",
+    accent: "#C26D1F",
+    posterInk: "#FFFFFF",
+    posterSlogan: "Relational booking engine",
+    layout: "left-band",
+    year: "2026",
+    category: "systems",
+    hasSandbox: true,
+  },
+  tiktok: {
+    shortTitle: "TikTok ABM",
+    accent: "#C26D1F",
+    posterInk: "#FFFFFF",
+    posterSlogan: "Agent-based viral graph",
+    layout: "left-band",
+    year: "2025",
+    category: "ai",
+    hasSandbox: true,
+  },
+  hdfs: {
+    shortTitle: "HDFS Explorer",
+    accent: "#2563EB",
+    posterInk: "#FFFFFF",
+    posterSlogan: "3x distributed replication",
+    layout: "overlay",
+    year: "2025",
+    category: "systems",
+    hasSandbox: true,
+  },
+  fraud: {
+    shortTitle: "Fraud Classifier",
+    accent: "#2563EB",
+    posterInk: "#FFFFFF",
+    posterSlogan: "Transaction anomaly ML",
+    layout: "top-band",
+    year: "2025",
+    category: "data",
+    hasSandbox: true,
+  },
+  "databricks-fraud": {
+    shortTitle: "Databricks Lakehouse",
+    accent: "#C26D1F",
+    posterInk: "#FFFFFF",
+    posterSlogan: "Medallion streaming pipeline",
+    layout: "top-band",
+    year: "2026",
+    category: "data",
+    hasSandbox: true,
+  },
+};
+
+type FilterKey = "all" | "systems" | "data" | "ai";
+
+const FILTERS: { key: FilterKey; label: string }[] = [
+  { key: "all", label: "All Systems" },
+  { key: "systems", label: "Systems & DB" },
+  { key: "data", label: "Data & ML" },
+  { key: "ai", label: "AI & Simulation" },
 ];
 
 export default function Projects() {
   const { t } = useLanguage();
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [filter, setFilter] = useState<FilterKey>("all");
+  const [selectedId, setSelectedId] = useState<string>(projects[0].id);
 
-  const projectItems = projects.map((proj, i) => ({
-    ...proj,
-    title: t.projects.items[i]?.title || proj.title,
-    desc: t.projects.items[i]?.desc || proj.desc,
-  }));
+  const enriched = useMemo(() => {
+    return projects.map((proj, idx) => {
+      const meta = VORTEX_META[proj.id];
+      return {
+        ...proj,
+        indexStr: String(idx + 1).padStart(2, "0"),
+        title: t.projects.items[idx]?.title || proj.title,
+        desc: t.projects.items[idx]?.desc || proj.desc,
+        meta,
+      };
+    });
+  }, [t.projects.items]);
 
-  const visibleProjects = isExpanded ? projectItems : projectItems.slice(0, 3);
+  const filtered = useMemo(() => {
+    if (filter === "all") return enriched;
+    return enriched.filter((p) => p.meta.category === filter);
+  }, [enriched, filter]);
+
+  const active =
+    filtered.find((p) => p.id === selectedId) || filtered[0] || enriched[0];
+
+  const isInternalLive = active.live === "/internship";
 
   return (
-    <section id="projects" className="py-24 px-6 relative overflow-hidden bg-transparent">
-      <div className="container mx-auto max-w-6xl relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
-          <div className="max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-3 mb-6"
-            >
-              <div className="w-12 h-[1px] bg-primary" />
-              <span className="text-primary font-display font-bold tracking-[0.3em] uppercase text-xs">
-                {t.projects.section}
-              </span>
-            </motion.div>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-5xl md:text-6xl font-display font-bold leading-tight italic"
-              dangerouslySetInnerHTML={{ __html: t.projects.title }}
-            />
+    <section
+      id="projects"
+      className="relative py-20 sm:py-28 bg-background/72 backdrop-blur-[2px] border-b border-border overflow-x-clip"
+    >
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        {/* Section Heading + Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-border">
+          <div className="space-y-2">
+            <ScrollDriftHeading direction="right" distance={18}>
+              <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
+                Selected Index · 01 — 07
+              </div>
+            </ScrollDriftHeading>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">
+              <MaskedTextReveal lines={["Case-Study Ledger"]} />
+            </h2>
           </div>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-foreground/40 max-w-md text-lg leading-relaxed"
-          >
-            {t.projects.subtitle}
-          </motion.p>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, i) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -30, scale: 0.95 }}
-                transition={{ 
-                  opacity: { duration: 0.5 },
-                  y: { duration: 0.5 },
-                  scale: { duration: 0.4 },
-                  layout: { type: "spring", stiffness: 220, damping: 28 }
-                }}
-                className=""
-              >
-                <Link
-                  href={`/projects/${project.id}`}
-                  className="block h-full"
+          <div className="flex flex-wrap items-center gap-1.5">
+            {FILTERS.map((f) => {
+              const isSelected = filter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  onClick={() => {
+                    setFilter(f.key);
+                    const first =
+                      f.key === "all"
+                        ? enriched[0]
+                        : enriched.find((p) => p.meta.category === f.key);
+                    if (first) setSelectedId(first.id);
+                  }}
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-primary text-primary-fg border-primary"
+                      : "bg-surface text-muted border-border hover:border-border-strong hover:text-foreground"
+                  }`}
                 >
-                  <div className="group relative flex flex-col glass rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-primary/20 transition-all duration-500 hover:-translate-y-2 cursor-pointer h-full">
-                    {/* Image Section */}
-                    <div className="relative overflow-hidden h-64 md:h-80">
-                      <Image 
-                        src={project.image} 
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-linear-to-t from-background via-background/20 to-transparent opacity-60" />
-                      
-                      {/* Metric Badge */}
-                      <div className="absolute top-6 left-6 px-4 py-2 glass rounded-full flex items-center gap-2 border border-white/10">
-                        <span className="text-primary">{project.icon}</span>
-                        <span className="text-xs font-bold tracking-wider text-foreground">{project.metric}</span>
-                      </div>
-
-                      {/* Floating Tech Icons */}
-                      <div className="absolute top-6 right-6 flex -space-x-2">
-                        {project.icons.map((slug, idx) => (
-                          <div key={idx} className="w-9 h-9 rounded-full bg-background/80 backdrop-blur-md border border-white/10 p-2 flex items-center justify-center hover:z-10 transition-all hover:-translate-y-1">
-                            <img 
-                              src={getIconUrl(slug)} 
-                              alt={slug}
-                              className="w-full h-full object-contain"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Content Section */}
-                    <div className="p-8 md:p-10 flex flex-col flex-grow">
-                      <div className="flex justify-between items-start mb-6">
-                        <div className="max-w-[80%]">
-                          <h3 className="text-2xl md:text-3xl font-display font-bold mb-4 text-foreground group-hover:text-primary transition-colors">
-                            {project.title}
-                          </h3>
-                          <p className="text-foreground/50 text-lg leading-relaxed line-clamp-3">
-                            {project.desc}
-                          </p>
-                        </div>
-                        <div className="flex flex-col gap-3">
-                          <div className="w-12 h-12 glass flex items-center justify-center rounded-full text-foreground/40 hover:text-primary transition-all border border-white/5">
-                            <ArrowRight size={20} className="group-hover:translate-x-1 group-hover:-rotate-45 transition-all" />
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="mt-auto pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex flex-wrap gap-2">
-                          {project.tech.map((tech, idx) => (
-                            <span
-                              key={tech}
-                              className="px-4 py-1 rounded-full bg-foreground/[0.03] text-[10px] font-bold uppercase tracking-widest text-foreground/40 border border-white/5"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                        <div 
-                          className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity"
-                        >
-                          {t.projects.deepDive} <ArrowRight size={16} />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Liquid Highlight Effect */}
-                    <div className="absolute -inset-1 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-1000 -z-10" />
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Toggle Button */}
-        <motion.div 
-          layout
-          className="flex justify-center mt-16"
-        >
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(var(--primary-rgb), 0.15)" }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="group relative flex items-center gap-3 px-8 py-4 glass rounded-full border border-white/10 hover:border-primary/30 transition-all duration-300 text-foreground font-display font-bold uppercase tracking-widest text-xs hover:text-primary cursor-pointer"
-          >
-            {/* Glossy Gradient Hover Fill */}
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-secondary/5 to-primary/5 opacity-0 group-hover:opacity-100 rounded-full transition-opacity duration-500" />
-            
-            <span>{isExpanded ? t.projects.showLess : t.projects.seeMore}</span>
-            <ChevronDown 
-              size={18} 
-              className={`text-primary transition-transform duration-500 ease-out ${isExpanded ? "rotate-180" : ""}`}
-            />
-          </motion.button>
-        </motion.div>
-      </div>
+        {/* Two-Column Ledger + Sticky Inspector */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-2">
+          {/* Left 7 Cols: Crisp Table Rows */}
+          <div className="lg:col-span-7">
+            <div className="hidden sm:grid grid-cols-12 gap-3 py-3 border-b border-border font-mono-tech text-[10px] uppercase tracking-[0.1em] text-subtle">
+              <div className="col-span-1">No.</div>
+              <div className="col-span-5">System</div>
+              <div className="col-span-4">Primary Focus</div>
+              <div className="col-span-2 text-right">Year</div>
+            </div>
 
-      {/* Background Decorative Elements */}
-      <div className="absolute top-1/4 -right-64 w-128 h-128 bg-primary/5 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-1/4 -left-64 w-128 h-128 bg-secondary/5 rounded-full blur-[120px] -z-10" />
+            <div className="divide-y divide-border border-b border-border">
+              {filtered.map((item, rowIdx) => {
+                const isActive = item.id === active.id;
+                return (
+                  <ScrollCardReveal key={item.id} index={rowIdx} y={14}>
+                    <div
+                      onMouseEnter={() => setSelectedId(item.id)}
+                      onClick={() => setSelectedId(item.id)}
+                      className={`relative group grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 py-4 sm:py-5 px-3 -mx-3 rounded-md transition-all duration-200 cursor-pointer ${
+                        isActive
+                          ? "bg-accent-soft"
+                          : "hover:bg-background-alt/70 hover:translate-x-1"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="ledger-active-bar"
+                          transition={{ type: "spring", stiffness: 320, damping: 32 }}
+                          className="hidden sm:block absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-accent"
+                        />
+                      )}
+                      <div className="sm:col-span-1 font-mono-tech text-xs text-subtle pt-0.5 pl-1">
+                        {item.indexStr}
+                      </div>
+
+                      <div className="sm:col-span-5 space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`font-display font-bold text-[15px] tracking-[-0.015em] transition-colors ${
+                              isActive ? "text-accent" : "text-foreground"
+                            }`}
+                          >
+                            {item.meta.shortTitle}
+                          </span>
+                          {item.meta.hasSandbox && (
+                            <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-secondary-soft text-secondary">
+                              sandbox
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-muted line-clamp-1 sm:hidden">
+                          {item.metric}
+                        </p>
+                      </div>
+
+                      <div className="sm:col-span-4 text-xs text-muted flex items-center">
+                        <span>{item.metric}</span>
+                      </div>
+
+                      <div className="sm:col-span-2 flex sm:justify-end items-center gap-2 font-mono-tech text-xs text-subtle">
+                        <span>{item.meta.year}</span>
+                        <Link
+                          href={`/projects/${item.id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`Open ${item.meta.shortTitle}`}
+                          className="text-muted hover:text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        >
+                          <ArrowUpRight size={14} />
+                        </Link>
+                      </div>
+                    </div>
+                  </ScrollCardReveal>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right 5 Cols: Live Inspector Panel */}
+          <div className="lg:col-span-5 lg:pt-6">
+            <SpotlightSurface className="lg:sticky lg:top-20 bg-surface border border-border rounded-lg">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <Link
+                    href={`/projects/${active.id}`}
+                    className="block relative aspect-[16/10] bg-background-alt border-b border-border overflow-hidden group"
+                  >
+                    <Image
+                      src={active.image}
+                      alt={active.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 480px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </Link>
+
+                  <div className="p-5 sm:p-6 space-y-4">
+                    <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px] text-subtle">
+                      <span>
+                        NO. {active.indexStr} · {active.meta.year}
+                      </span>
+                      <span className="text-accent font-medium">
+                        {active.tags[0]}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-foreground leading-snug">
+                      {active.title}
+                    </h3>
+
+                    <p className="text-sm text-muted leading-relaxed line-clamp-3">
+                      {active.desc}
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-2 py-3 border-y border-border text-xs">
+                      {active.metrics?.slice(0, 4).map((m) => (
+                        <div key={m.label}>
+                          <div className="text-[11px] text-subtle">
+                            {m.label}
+                          </div>
+                          <div className="font-mono-tech font-medium text-foreground truncate">
+                            {m.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {active.tech.slice(0, 5).map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono-tech text-[11px] px-2 py-0.5 rounded bg-background-alt text-foreground/85"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <Link
+                        href={`/projects/${active.id}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-primary-fg text-xs font-semibold hover:opacity-90 transition-opacity"
+                      >
+                        <span>Read Case Study</span>
+                        <ArrowUpRight size={13} />
+                      </Link>
+
+                      {active.meta.hasSandbox ? (
+                        <Link
+                          href={`/projects/${active.id}/demo`}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-border-strong bg-surface hover:bg-background-alt text-xs font-semibold text-foreground transition-colors"
+                        >
+                          <Play size={11} />
+                          <span>Live Sandbox</span>
+                        </Link>
+                      ) : isInternalLive ? (
+                        <Link
+                          href="/internship"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-border-strong bg-surface hover:bg-background-alt text-xs font-semibold text-foreground transition-colors"
+                        >
+                          <span>Co-op Logbook</span>
+                          <ArrowUpRight size={12} />
+                        </Link>
+                      ) : null}
+
+                      {active.github && (
+                        <a
+                          href={active.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Source code"
+                          className="inline-flex items-center gap-1 px-2.5 py-2 rounded-md text-xs text-muted hover:text-foreground transition-colors ml-auto"
+                        >
+                          <Code size={14} />
+                          <span>Code</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </SpotlightSurface>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

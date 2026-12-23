@@ -2,11 +2,12 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { projects } from "@/components/Projects";
-import { motion } from "framer-motion";
+import { projects, VORTEX_META } from "@/components/Projects";
+import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import { ArrowLeft, Cpu, Sparkles, Code, Database, Layers, BarChart3, ShieldCheck, AlertTriangle } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play, Code } from "lucide-react";
 import Image from "next/image";
+import { FadeIn } from "@/components/motion/EditorialMotion";
 
 export default function ProjectDetailsPage() {
   const params = useParams();
@@ -18,18 +19,31 @@ export default function ProjectDetailsPage() {
   if (!rawProject) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
-        <div className="text-center space-y-4">
-          <h1 className="text-2xl font-bold">Project not found</h1>
-          <Link href="/" className="text-primary hover:underline">Return to Home</Link>
+        <div className="text-center space-y-3">
+          <h1 className="font-display text-2xl font-bold">Project not found</h1>
+          <Link href="/" className="text-sm text-accent hover:underline">
+            Return to Home
+          </Link>
         </div>
       </div>
     );
   }
 
-  // Get index in projects array to match translation dictionary mapping
   const projectIdx = projects.findIndex((p) => p.id === id);
+  const meta = VORTEX_META[rawProject.id] || {
+    shortTitle: rawProject.title,
+    accent: "#2563EB",
+    posterInk: "#FFFFFF",
+    posterSlogan: rawProject.metric,
+    layout: "top-band" as const,
+    year: "2026",
+    category: "systems" as const,
+    hasSandbox: false,
+  };
+
   const project = {
     ...rawProject,
+    indexStr: String(projectIdx + 1).padStart(2, "0"),
     title: t.projects.items[projectIdx]?.title || rawProject.title,
     desc: t.projects.items[projectIdx]?.desc || rawProject.desc,
     techDeepDive: t.projects.items[projectIdx]?.techDeepDive,
@@ -38,327 +52,233 @@ export default function ProjectDetailsPage() {
 
   const hasLiveLink = project.live && project.live !== "#";
   const hasGithubLink = project.github && project.github !== "#";
+  const isInternalLive = project.live === "/internship";
 
   return (
-    <main className="min-h-screen bg-background text-foreground relative overflow-hidden flex flex-col">
-      {/* Background Decorative Gradients */}
-      <div className="absolute top-0 left-1/4 w-128 h-128 bg-primary/5 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-128 h-128 bg-secondary/5 rounded-full blur-[120px] -z-10" />
+    <main className="min-h-screen bg-background text-foreground flex flex-col">
+      <Navbar />
 
-      {/* Main Container */}
-      <div className="container mx-auto max-w-5xl px-6 py-12 md:py-20 flex-grow flex flex-col justify-center">
-        
-        {/* Navigation & Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-10"
-        >
+      <div className="max-w-[1160px] w-full mx-auto px-5 sm:px-8 pt-10 pb-24 flex-grow">
+        {/* Back Row */}
+        <div className="flex items-center justify-between gap-4 pb-8 border-b border-border mb-10">
           <button
+            type="button"
             onClick={() => router.push("/#projects")}
-            className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground/50 hover:text-white transition-colors cursor-pointer group"
+            className="inline-flex items-center gap-2 text-xs font-medium text-muted hover:text-foreground transition-colors cursor-pointer group"
           >
-            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            Back to Showcase
-          </button>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-start">
-          {/* Left Column: Visual Cover Frame */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="md:col-span-5 w-full aspect-video md:aspect-[3/4] relative rounded-3xl overflow-hidden glass border border-white/10 shadow-2xl group shrink-0"
-          >
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(max-width: 768px) 100vw, 40vw"
-              className="object-cover transition-transform duration-1000 group-hover:scale-105"
+            <ArrowLeft
+              size={14}
+              className="group-hover:-translate-x-0.5 transition-transform"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-background/90 via-background/20 to-transparent" />
-            
-            <div className="absolute bottom-6 left-6 right-6">
-              <div className="flex gap-2 mb-3">
-                {project.tags.map((tag: string) => (
-                  <span key={tag} className="px-2.5 py-0.5 rounded-full bg-primary/20 backdrop-blur-md text-[9px] font-bold uppercase tracking-wider text-primary">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <h1 className="text-2xl font-display font-black tracking-tight mb-2">
-                {project.title}
-              </h1>
-            </div>
-          </motion.div>
+            <span>Back to Case-Study Ledger</span>
+          </button>
 
-          {/* Right Column: Complete Specifications */}
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="md:col-span-7 space-y-10"
-          >
-            {/* Description & Intro */}
-            <div className="space-y-4">
-              <h2 className="text-[10px] font-bold uppercase tracking-widest text-primary flex items-center gap-1.5">
-                <Sparkles size={12} className="animate-pulse" />
-                Project Narrative
-              </h2>
-              <p className="text-foreground/70 text-base leading-relaxed">
-                {project.desc}
-              </p>
-            </div>
-
-            {/* Metrics Dashboard */}
-            <div className="space-y-4">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-foreground/40">Specifications & Objectives</h3>
-              <div className="grid grid-cols-2 gap-4">
-                {project.metrics?.map((m, i) => (
-                  <div key={`${m.label}-${i}`} className="glass p-4 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
-                    <div className="text-primary font-black text-xl mb-0.5">{m.value}</div>
-                    <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">{m.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Technical Architecture Mapping */}
-            <div className="space-y-6">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-foreground/40 flex items-center gap-2">
-                <Cpu size={14} className="text-primary" />
-                System Architecture
-              </h3>
-              <div className="space-y-4">
-                {project.architecture?.map((arch, idx) => (
-                  <div key={idx} className="flex gap-4 p-4 rounded-2xl bg-white/[0.01] border border-white/5 hover:bg-white/[0.02] transition-colors">
-                    <div className={`p-3 rounded-xl h-fit ${
-                      arch.type === "database" ? "bg-blue-500/10 text-blue-400" :
-                      arch.type === "storage" ? "bg-emerald-500/10 text-emerald-400" :
-                      arch.type === "model" ? "bg-purple-500/10 text-purple-500" :
-                      arch.type === "pipeline" ? "bg-sky-500/10 text-sky-400" :
-                      arch.type === "analytics" ? "bg-amber-500/10 text-amber-400" : "bg-primary/10 text-primary"
-                    }`}>
-                      {arch.type === "database" && <Database size={18} />}
-                      {arch.type === "storage" && <Database size={18} />}
-                      {arch.type === "model" && <Cpu size={18} />}
-                      {arch.type === "pipeline" && <Layers size={18} />}
-                      {arch.type === "analytics" && <BarChart3 size={18} />}
-                      {!["database", "storage", "model", "pipeline", "analytics"].includes(arch.type) && <Cpu size={18} />}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-foreground/90 mb-1">{arch.title}</h4>
-                      <p className="text-xs text-foreground/50 leading-relaxed">{arch.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Actions Links */}
-            <div className="flex flex-wrap gap-4 pt-6 border-t border-white/5">
-              {hasLiveLink && (
-                <Link
-                  href={`/projects/${project.id}/demo`}
-                  className="flex-1 bg-primary hover:bg-primary/90 text-white px-6 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-primary/10 hover:shadow-primary/20"
-                >
-                  <Sparkles size={18} className="animate-pulse" />
-                  Launch Live Demo
-                </Link>
-              )}
-              {hasGithubLink && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 glass hover:bg-white/10 px-6 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all border border-white/10"
-                >
-                  <Code size={18} />
-                  Source Code
-                </a>
-              )}
-            </div>
-          </motion.div>
+          <span className="font-mono-tech text-xs text-subtle tabular-nums">
+            NO. <strong className="text-foreground">{project.indexStr}</strong> /{" "}
+            {String(projects.length).padStart(2, "0")} · {meta.year}
+          </span>
         </div>
 
-        {/* Technology Deep Dive & Roadmap Section */}
+        {/* Title & Actions */}
+        <div className="space-y-5 mb-10">
+          <div className="flex flex-wrap items-center gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="font-mono-tech text-[11px] px-2.5 py-1 rounded border border-border bg-surface text-muted"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.032em] leading-[1.06] text-foreground max-w-4xl">
+            {project.title}
+          </h1>
+
+          <p className="text-muted text-base sm:text-[17px] leading-[1.72] max-w-3xl">
+            {project.desc}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            {hasLiveLink && (
+              <Link
+                href={
+                  isInternalLive ? "/internship" : `/projects/${project.id}/demo`
+                }
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-accent text-white text-xs sm:text-[13px] font-semibold hover:opacity-90 transition-opacity"
+              >
+                <Play size={12} fill="currentColor" />
+                <span>
+                  {isInternalLive ? "Open Co-op Logbook" : "Launch Live Sandbox"}
+                </span>
+                <ArrowUpRight size={14} />
+              </Link>
+            )}
+            {hasGithubLink && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border-strong bg-surface hover:bg-background-alt text-xs sm:text-[13px] font-semibold text-foreground transition-colors"
+              >
+                <Code size={14} />
+                <span>Source Code</span>
+                <ArrowUpRight size={13} className="text-muted" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* Crisp Framed Preview */}
+        <FadeIn className="mb-10">
+          <div className="rounded-lg overflow-hidden border border-border-strong bg-surface p-2">
+            <div className="relative aspect-[16/9] rounded-md overflow-hidden bg-background-alt">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 1200px) 100vw, 1120px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          </div>
+        </FadeIn>
+
+        {/* Ruled Spec Strip */}
+        <dl className="grid grid-cols-2 sm:grid-cols-4 border-y border-border divide-y sm:divide-y-0 sm:divide-x divide-border mb-14 bg-surface">
+          {project.metrics?.map((m, i) => (
+            <div key={`${m.label}-${i}`} className="p-5">
+              <dt className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-subtle mb-1">
+                {m.label}
+              </dt>
+              <dd className="font-display text-base font-bold text-foreground">
+                {m.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {/* System Architecture */}
+        {project.architecture && (
+          <div className="mb-14 space-y-5">
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
+              Architecture
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {project.architecture.map((arch, idx) => (
+                <div
+                  key={idx}
+                  className="bg-surface border border-border rounded-lg p-6 space-y-2"
+                >
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-secondary font-medium">
+                    {arch.type}
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-foreground">
+                    {arch.title}
+                  </h3>
+                  <p className="text-sm text-muted leading-relaxed">
+                    {arch.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Tech Decisions & Roadmap */}
         {project.techDeepDive && project.roadmap && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-10 items-start"
-          >
-            {/* Left Column: Tech Stack Decisions */}
-            <div className="md:col-span-7 space-y-6">
-              <div className="space-y-1">
-                <h2 className="text-[10px] font-bold uppercase tracking-widest text-primary flex items-center gap-1.5">
-                  <Cpu size={12} className="animate-pulse" />
-                  {t.projects.deepDive}
-                </h2>
-                <h3 className="text-2xl font-display font-black tracking-tight text-foreground/90">
-                  {t.projects.techDecisions}
-                </h3>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-14">
+            <div className="lg:col-span-7 space-y-5">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-foreground">
+                {t.projects.techDecisions}
+              </h2>
 
-              <div className="grid grid-cols-1 gap-4">
-                {project.techDeepDive.map((item: { tech: string; how: string; why: string }, idx: number) => (
-                  <div 
-                    key={idx} 
-                    className="glass bg-white/[0.01] border border-white/5 p-6 rounded-3xl hover:border-white/10 hover:bg-white/[0.02] transition-all duration-300 relative group overflow-hidden"
-                  >
-                    <div className="flex items-start gap-4">
-                      {/* Numeric Indicator */}
-                      <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary border border-primary/10 flex items-center justify-center font-black text-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
-                        {idx + 1}
-                      </div>
-                      <div className="space-y-3 flex-1">
-                        <h4 className="font-display font-black text-base text-foreground/90 group-hover:text-primary transition-colors">
+              <div className="divide-y divide-border border-y border-border bg-surface">
+                {project.techDeepDive.map(
+                  (
+                    item: { tech: string; how: string; why: string },
+                    idx: number
+                  ) => (
+                    <div key={idx} className="p-6 space-y-2.5">
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-mono-tech text-xs text-accent font-semibold">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="font-display text-lg font-bold text-foreground">
                           {item.tech}
-                        </h4>
-                        
-                        {/* How It's Used */}
-                        <div className="space-y-1">
-                          <span className="text-[9px] uppercase tracking-widest text-foreground/30 font-bold block">
-                            How it is implemented
-                          </span>
-                          <p className="text-xs text-foreground/60 leading-relaxed">
-                            {item.how}
-                          </p>
-                        </div>
-
-                        {/* Selection Logic (Why) */}
-                        <div className="space-y-1">
-                          <span className="text-[9px] uppercase tracking-widest text-foreground/30 font-bold block">
-                            Selection Logic (Why)
-                          </span>
-                          <p className="text-xs text-foreground/60 leading-relaxed italic">
-                            {item.why}
-                          </p>
-                        </div>
+                        </h3>
                       </div>
+
+                      <p className="text-sm text-muted leading-relaxed">
+                        {item.how}
+                      </p>
+
+                      <p className="font-serif-editorial italic text-lg text-foreground/90 leading-snug pt-1">
+                        {item.why}
+                      </p>
                     </div>
-                    {/* Hover Glow Grid */}
-                    <div className="absolute -inset-px bg-gradient-to-r from-primary/5 via-secondary/5 to-transparent opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 -z-10" />
+                  )
+                )}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-5">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-foreground">
+                {t.projects.futureRoadmap}
+              </h2>
+
+              <div className="bg-surface border border-border rounded-lg p-6 divide-y divide-border">
+                {project.roadmap.map((step: string, idx: number) => (
+                  <div
+                    key={idx}
+                    className="py-3.5 first:pt-0 last:pb-0 flex gap-3"
+                  >
+                    <span className="font-mono-tech text-xs text-secondary font-semibold shrink-0 pt-0.5">
+                      0{idx + 1}
+                    </span>
+                    <p className="text-sm text-muted leading-relaxed">{step}</p>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Right Column: Future Engineering Roadmap */}
-            <div className="md:col-span-5 space-y-6">
-              <div className="space-y-1">
-                <h2 className="text-[10px] font-bold uppercase tracking-widest text-secondary flex items-center gap-1.5">
-                  <Sparkles size={12} className="animate-pulse" />
-                  Future Integration
-                </h2>
-                <h3 className="text-2xl font-display font-black tracking-tight text-foreground/90">
-                  {t.projects.futureRoadmap}
-                </h3>
-              </div>
-
-              <div className="glass bg-white/[0.01] border border-white/5 p-6 md:p-8 rounded-[2.5rem] relative overflow-hidden space-y-6">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full blur-2xl -z-10" />
-                
-                <div className="space-y-6">
-                  {project.roadmap.map((step: string, idx: number) => (
-                    <div key={idx} className="flex gap-4 items-start group">
-                      <div className="w-6 h-6 rounded-full bg-secondary/10 text-secondary border border-secondary/10 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300">
-                        {idx + 1}
-                      </div>
-                      <div className="space-y-1 flex-1">
-                        <p className="text-xs text-foreground/75 leading-relaxed group-hover:text-foreground transition-colors">
-                          {step}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Cybernetic Accent Line */}
-                <div className="h-0.5 w-full bg-gradient-to-r from-primary/20 via-secondary/20 to-transparent rounded-full pt-0.5" />
-              </div>
-            </div>
-          </motion.div>
+          </div>
         )}
 
         {/* Sandbox Disclaimer */}
         {hasLiveLink && t.projects.disclaimer && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-16 relative overflow-hidden rounded-[2.5rem] glass border border-white/5 p-8 md:p-10 hover:border-white/10 transition-all duration-500 shadow-2xl space-y-8 select-none"
-          >
-            {/* Header */}
-            <div className="flex items-start gap-4">
-              <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 shrink-0">
-                <AlertTriangle size={24} className="animate-pulse" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-xl font-display font-black tracking-tight text-foreground/90">
-                  {t.projects.disclaimer.title}
-                </h3>
-                <p className="text-xs text-foreground/40 font-bold uppercase tracking-wider">
-                  {t.projects.disclaimer.subtitle}
-                </p>
-              </div>
+          <div className="bg-surface border border-border rounded-lg p-6 space-y-4">
+            <div>
+              <h3 className="font-display text-sm font-bold text-foreground">
+                {t.projects.disclaimer.title}
+              </h3>
+              <p className="text-xs text-muted mt-0.5">
+                {t.projects.disclaimer.subtitle}
+              </p>
             </div>
 
-            {/* Grid of structured notes */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-white/5">
-              {/* Item 1: Scope */}
-              <div className="space-y-3 p-5 rounded-2xl bg-white/[0.01] border border-white/[0.03] hover:bg-white/[0.02] transition-colors group">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/10 group-hover:scale-105 transition-transform duration-300">
-                    <Cpu size={16} />
-                  </div>
-                  <h4 className="font-bold text-sm text-foreground/90">
-                    {t.projects.disclaimer.scopeTitle}
-                  </h4>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-border text-xs text-muted leading-relaxed">
+              <div>
+                <div className="font-semibold text-foreground mb-1">
+                  {t.projects.disclaimer.scopeTitle}
                 </div>
-                <p className="text-xs text-foreground/50 leading-relaxed">
-                  {t.projects.disclaimer.scopeDesc}
-                </p>
+                <p>{t.projects.disclaimer.scopeDesc}</p>
               </div>
-
-              {/* Item 2: Privacy */}
-              <div className="space-y-3 p-5 rounded-2xl bg-white/[0.01] border border-white/[0.03] hover:bg-white/[0.02] transition-colors group">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/10 group-hover:scale-105 transition-transform duration-300">
-                    <ShieldCheck size={16} />
-                  </div>
-                  <h4 className="font-bold text-sm text-foreground/90">
-                    {t.projects.disclaimer.privacyTitle}
-                  </h4>
+              <div>
+                <div className="font-semibold text-foreground mb-1">
+                  {t.projects.disclaimer.privacyTitle}
                 </div>
-                <p className="text-xs text-foreground/50 leading-relaxed">
-                  {t.projects.disclaimer.privacyDesc}
-                </p>
+                <p>{t.projects.disclaimer.privacyDesc}</p>
               </div>
-
-              {/* Item 3: Non-Commercial */}
-              <div className="space-y-3 p-5 rounded-2xl bg-white/[0.01] border border-white/[0.03] hover:bg-white/[0.02] transition-colors group">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/10 group-hover:scale-105 transition-transform duration-300">
-                    <Layers size={16} />
-                  </div>
-                  <h4 className="font-bold text-sm text-foreground/90">
-                    {t.projects.disclaimer.nonCommercialTitle}
-                  </h4>
+              <div>
+                <div className="font-semibold text-foreground mb-1">
+                  {t.projects.disclaimer.nonCommercialTitle}
                 </div>
-                <p className="text-xs text-foreground/50 leading-relaxed">
-                  {t.projects.disclaimer.nonCommercialDesc}
-                </p>
+                <p>{t.projects.disclaimer.nonCommercialDesc}</p>
               </div>
             </div>
-
-            {/* Subtle glow highlight effect */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/0 via-amber-500/[0.02] to-amber-500/0 opacity-0 hover:opacity-100 blur-2xl transition-opacity duration-1000 -z-10" />
-          </motion.div>
+          </div>
         )}
       </div>
     </main>

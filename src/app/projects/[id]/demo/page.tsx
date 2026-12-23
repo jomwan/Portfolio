@@ -4,53 +4,72 @@ import { useParams, useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { projects } from "@/components/Projects";
 import dynamic from "next/dynamic";
-import { ArrowLeft, Play, AlertTriangle } from "lucide-react";
+import { ArrowLeft, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Dynamically import simulators to optimize bundle size and prevent issues with CSR
-const AuraVisionSimulator = dynamic(() => import("@/components/simulators/AuraVisionSimulator"), {
-  ssr: false,
-  loading: () => <SimulatorLoader name="AuraVision Spatial Perception Simulation" />
-});
+const AuraVisionSimulator = dynamic(
+  () => import("@/components/simulators/AuraVisionSimulator"),
+  {
+    ssr: false,
+    loading: () => (
+      <SimulatorLoader name="AuraVision Spatial Perception Simulation" />
+    ),
+  }
+);
 
-const GolfSimulator = dynamic(() => import("@/components/simulators/GolfSimulator"), {
-  ssr: false,
-  loading: () => <SimulatorLoader name="Reservation Engine Simulation" />
-});
+const GolfSimulator = dynamic(
+  () => import("@/components/simulators/GolfSimulator"),
+  {
+    ssr: false,
+    loading: () => <SimulatorLoader name="Reservation Engine Simulation" />,
+  }
+);
 
-const TikTokSimulator = dynamic(() => import("@/components/simulators/TikTokSimulator"), {
-  ssr: false,
-  loading: () => <SimulatorLoader name="TikTok ABM Network Simulation" />
-});
+const TikTokSimulator = dynamic(
+  () => import("@/components/simulators/TikTokSimulator"),
+  {
+    ssr: false,
+    loading: () => <SimulatorLoader name="TikTok ABM Network Simulation" />,
+  }
+);
 
-const HDFSSimulator = dynamic(() => import("@/components/simulators/HDFSSimulator"), {
-  ssr: false,
-  loading: () => <SimulatorLoader name="Distributed HDFS Replication Simulation" />
-});
+const HDFSSimulator = dynamic(
+  () => import("@/components/simulators/HDFSSimulator"),
+  {
+    ssr: false,
+    loading: () => (
+      <SimulatorLoader name="Distributed HDFS Replication Simulation" />
+    ),
+  }
+);
 
-const FraudSimulator = dynamic(() => import("@/components/simulators/FraudSimulator"), {
-  ssr: false,
-  loading: () => <SimulatorLoader name="Transaction Anomaly ML Pipeline Simulation" />
-});
+const FraudSimulator = dynamic(
+  () => import("@/components/simulators/FraudSimulator"),
+  {
+    ssr: false,
+    loading: () => (
+      <SimulatorLoader name="Transaction Anomaly ML Pipeline Simulation" />
+    ),
+  }
+);
 
 function SimulatorLoader({ name }: { name: string }) {
   return (
-    <div className="flex-grow flex flex-col items-center justify-center bg-background text-foreground space-y-6">
-      <div className="relative w-16 h-16">
-        <div className="absolute inset-0 rounded-full border-4 border-primary/20 animate-ping" />
-        <div className="absolute inset-0 rounded-full border-4 border-t-primary border-r-transparent border-b-transparent border-l-transparent animate-spin" />
-      </div>
-      <div className="text-center space-y-2">
-        <p className="text-xs uppercase tracking-widest text-primary font-bold">Initializing Sandbox</p>
-        <h3 className="text-lg font-bold text-foreground/80">{name}</h3>
+    <div className="flex-grow flex flex-col items-center justify-center bg-background text-foreground space-y-4">
+      <div className="w-8 h-8 rounded-full border-2 border-border-strong border-t-foreground animate-spin" />
+      <div className="text-center space-y-1">
+        <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-subtle">
+          Initializing Sandbox
+        </p>
+        <h3 className="text-sm font-medium text-foreground">{name}</h3>
       </div>
     </div>
   );
 }
 
-export default function ProjectPage() {
+export default function ProjectDemoPage() {
   const params = useParams();
   const router = useRouter();
   const { t } = useLanguage();
@@ -61,19 +80,19 @@ export default function ProjectPage() {
   if (!rawProject) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
-        <div className="text-center space-y-4">
-          <h1 className="text-2xl font-bold">Project not found</h1>
-          <Link href="/" className="text-primary hover:underline">Return to Home</Link>
+        <div className="text-center space-y-3">
+          <h1 className="text-xl font-semibold">Project not found</h1>
+          <Link href="/" className="text-xs text-muted hover:text-foreground underline">
+            Return to Home
+          </Link>
         </div>
       </div>
     );
   }
 
-  // Get index in projects array to match translation dictionary mapping
   const projectIdx = projects.findIndex((p) => p.id === id);
   const projectTitle = t.projects.items[projectIdx]?.title || rawProject.title;
 
-  // Render correct simulator
   const renderSimulator = () => {
     switch (id) {
       case "auravision":
@@ -89,10 +108,10 @@ export default function ProjectPage() {
         return <FraudSimulator />;
       default:
         return (
-          <div className="flex-grow flex flex-col items-center justify-center text-center p-6 space-y-4 bg-background">
-            <AlertTriangle className="text-amber-500" size={48} />
-            <h2 className="text-xl font-bold">Simulator Unavailable</h2>
-            <p className="text-sm text-foreground/50 max-w-md">
+          <div className="flex-grow flex flex-col items-center justify-center text-center p-6 space-y-3 bg-background">
+            <AlertTriangle className="text-muted" size={32} />
+            <h2 className="text-lg font-semibold">Simulator Unavailable</h2>
+            <p className="text-xs text-muted max-w-md">
               No live simulator is configured for this project.
             </p>
           </div>
@@ -102,94 +121,77 @@ export default function ProjectPage() {
 
   return (
     <main className="w-screen h-screen overflow-hidden flex flex-col bg-background text-foreground relative z-50">
-      {/* Top Premium Glassmorphic Header */}
-      <header className="h-16 px-6 border-b border-white/5 bg-background/80 backdrop-blur-md flex items-center justify-between shrink-0 select-none">
-        <div className="flex items-center gap-4">
+      <header className="h-12 px-5 border-b border-border bg-background/90 backdrop-blur-md flex items-center justify-between shrink-0 select-none">
+        <div className="flex items-center gap-4 min-w-0">
           <button
+            type="button"
             onClick={() => router.push(`/projects/${id}`)}
-            className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground/50 hover:text-white transition-colors cursor-pointer group"
+            className="flex items-center gap-1.5 text-xs text-muted hover:text-foreground transition-colors cursor-pointer shrink-0"
           >
-            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            Exit Demo
+            <ArrowLeft size={14} />
+            <span>Exit</span>
           </button>
-          <div className="w-[1px] h-6 bg-white/10" />
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-bold uppercase tracking-widest text-foreground/80">{projectTitle}</span>
-          </div>
+          <div className="w-[1px] h-4 bg-border" />
+          <span className="text-xs font-medium text-foreground truncate">
+            {projectTitle}
+          </span>
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-wider px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary">
-          <Play size={10} className="fill-primary" />
+        <span className="hidden sm:inline font-mono-tech text-[10px] uppercase tracking-[0.14em] text-subtle">
           Interactive Sandbox
-        </div>
+        </span>
       </header>
 
-      {/* Main Simulator Workspace (100% full screen minus header) */}
-      <div className="flex-grow overflow-auto lg:overflow-hidden bg-black/10 relative flex flex-col lg:h-[calc(100vh-4rem)] min-h-0">
+      <div className="flex-grow overflow-auto lg:overflow-hidden bg-background relative flex flex-col lg:h-[calc(100vh-3rem)] min-h-0">
         <Suspense fallback={<SimulatorLoader name={projectTitle} />}>
           {renderSimulator()}
         </Suspense>
       </div>
 
-      {/* Modal Popup overlay before enter */}
       <AnimatePresence>
         {!hasAccepted && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/90 backdrop-blur-xl"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md"
           >
-            {/* Glowing blur decorations inside the modal */}
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10 animate-pulse" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] -z-10" />
-
             <motion.div
-              initial={{ scale: 0.95, y: 20 }}
+              initial={{ scale: 0.96, y: 10 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
-              transition={{ type: "spring", duration: 0.5 }}
-              className="w-full max-w-lg glass bg-white/[0.01] border border-white/10 p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden space-y-6 text-center select-none"
+              exit={{ scale: 0.97, y: 8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-md editorial-card p-7 rounded-lg space-y-5 text-center select-none"
             >
-              {/* Header Icon */}
-              <div className="mx-auto w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center justify-center shadow-lg shadow-amber-500/5 animate-pulse">
-                <AlertTriangle size={32} />
-              </div>
-
-              {/* Title & Subtitle */}
-              <div className="space-y-1">
-                <span className="text-[9px] uppercase font-bold tracking-widest text-primary block">
+              <div className="space-y-1.5">
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-subtle block">
                   {t.projects.demoDisclaimer.subtitle}
                 </span>
-                <h2 className="text-2xl font-display font-black tracking-tight text-foreground/90">
+                <h2 className="text-xl font-semibold tracking-tight text-foreground">
                   {t.projects.demoDisclaimer.title}
                 </h2>
               </div>
 
-              {/* Text Description */}
-              <p className="text-xs text-foreground/60 leading-relaxed font-medium">
+              <p className="text-xs sm:text-sm text-muted leading-relaxed">
                 {t.projects.demoDisclaimer.text}
               </p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/5">
+              <div className="flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-border">
                 <button
+                  type="button"
                   onClick={() => router.push(`/projects/${id}`)}
-                  className="flex-1 glass hover:bg-white/10 text-white py-3.5 px-6 rounded-2xl font-bold text-xs transition-all border border-white/10 cursor-pointer"
+                  className="flex-1 py-2.5 px-4 rounded-md border border-border-strong bg-surface hover:bg-surface-elevated text-foreground text-xs font-medium transition-colors cursor-pointer"
                 >
                   {t.projects.demoDisclaimer.back}
                 </button>
                 <button
+                  type="button"
                   onClick={() => setHasAccepted(true)}
-                  className="flex-1 bg-primary hover:bg-primary/95 text-white py-3.5 px-6 rounded-2xl font-bold text-xs transition-all cursor-pointer shadow-lg shadow-primary/25 hover:shadow-primary/45 flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 px-4 rounded-md bg-accent text-white text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   {t.projects.demoDisclaimer.agree}
                 </button>
               </div>
-
-              {/* Neon edge decor */}
-              <div className="absolute -inset-px bg-gradient-to-r from-primary/10 via-secondary/10 to-transparent opacity-30 blur-md -z-10" />
             </motion.div>
           </motion.div>
         )}
