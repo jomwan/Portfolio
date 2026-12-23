@@ -1,27 +1,99 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import * as THREE from "three";
 import { useTheme } from "next-themes";
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  r: number;
-  isAmber: boolean;
-}
+const PARTICLE_COUNT = 5000;
+
+const VERTEX_SHADER = `
+  uniform float uTime;
+  uniform float uScroll;
+  uniform vec2 uMouse;
+  uniform float uMouseActive;
+  uniform float uPixelRatio;
+
+  attribute float aSize;
+  attribute float aPhase;
+  attribute float aLayer;
+
+  varying float vHover;
+  varying float vLayer;
+
+  void main() {
+    vec3 pos = position;
+
+    // Gentle floating drift on GPU
+    pos.x += sin(uTime * 0.25 + aPhase) * 0.22;
+    pos.y += cos(uTime * 0.22 + aPhase * 1.3) * 0.18;
+
+    // Scroll-linked parallax & subtle harmonic wave
+    pos.y += uScroll * (2.6 + aLayer * 3.8);
+    pos.y = mod(pos.y + 9.0, 18.0) - 9.0;
+    pos.z += sin(pos.x * 0.35 + uScroll * 5.0 + aPhase) * 0.45 * aLayer;
+
+    // Soft orbital twist as you scroll down
+    float angle = uScroll * 0.35 * (aLayer - 0.5);
+    float cs = cos(angle);
+    float sn = sin(angle);
+    pos.xz = mat2(cs, -sn, sn, cs) * pos.xz;
+
+    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+    vec4 clipPos = projectionMatrix * mvPosition;
+    vec2 ndc = clipPos.xy / max(clipPos.w, 0.001);
+
+    // Cursor hover interaction in normalized screen space
+    vec2 toMouse = ndc - uMouse;
+    float dist = length(toMouse);
+    float radius = 0.28;
+    float hover = smoothstep(radius, 0.0, dist) * uMouseActive;
+
+    // Gentle radial push + forward lift on hover
+    vec2 pushDir = dist > 0.0001 ? toMouse / dist : vec2(0.0);
+    mvPosition.xy += pushDir * hover * 0.85;
+    mvPosition.z += hover * 0.9;
+
+    vHover = hover;
+    vLayer = aLayer;
+
+    gl_Position = projectionMatrix * mvPosition;
+    float size = (aSize + hover * 2.2) * uPixelRatio;
+    gl_PointSize = clamp(size * (12.0 / max(-mvPosition.z, 1.0)), 1.2, 8.5);
+  }
+`;
+
+const FRAGMENT_SHADER = `
+  uniform vec3 uBaseColor;
+  uniform vec3 uAccentColor;
+  uniform vec3 uHoverColor;
+  uniform float uOpacity;
+
+  varying float vHover;
+  varying float vLayer;
+
+  void main() {
+    // Crisp soft circle
+    float d = length(gl_PointCoord - vec2(0.5));
+    if (d > 0.5) discard;
+    float soft = smoothstep(0.5, 0.12, d);
+
+    vec3 color = mix(uBaseColor, uAccentColor, vLayer * 0.72);
+    color = mix(color, uHoverColor, vHover * 0.95);
+
+    float alpha = soft * (uOpacity + vHover * 0.45);
+    gl_FragColor = vec4(color, alpha);
+  }
+`;
 
 /**
- * Lightweight 2D Blueprint Particle Field
- * - Replaces the heavy Three.js topographic wireframe with pure 2D Canvas
- * - ~55 particles on desktop, ~30 on mobile (near-zero CPU/GPU cost)
- * - Gentle cursor hover deflection + faint hairline neighbor links
- * - Adapts automatically between Daylight Paper (#F6F7F4) and Slate Dark (#0F1216)
- * - Pauses when the tab is hidden & respects prefers-reduced-motion
+ * GPU-Accelerated 5,000-Particle Blueprint Field
+ * - Zero CPU per-frame vertex loops (everything runs in GLSL shaders)
+ * - Smooth cursor hover push & warm amber highlight
+ * - Continuous scroll parallax, depth wave & gentle orbital twist
+ * - Syncs with Light (#F6F7F4) and Dark (#0F1216) themes
  */
 export default function InteractiveBlueprint3D() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
   const isDarkRef = useRef(false);
 
@@ -30,168 +102,179 @@ export default function InteractiveBlueprint3D() {
   }, [resolvedTheme]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const container = containerRef.current;
+    if (!container) return;
 
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const scene = new THREE.Scene();
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
 
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 60);
+    camera.position.set(0, 0, 12.5);
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    // Precompute 5,000 particle attributes once
+    const positions = new Float32Array(PARTICLE_COUNT * 3);
+    const sizes = new Float32Array(PARTICLE_COUNT);
+    const phases = new Float32Array(PARTICLE_COUNT);
+    const layers = new Float32Array(PARTICLE_COUNT);
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 28;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+
+      sizes[i] = 1.6 + Math.random() * 2.2;
+      phases[i] = Math.random() * Math.PI * 2;
+      layers[i] = Math.random();
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    geometry.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
+    geometry.setAttribute("aLayer", new THREE.BufferAttribute(layers, 1));
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uScroll: { value: 0 },
+      uMouse: { value: new THREE.Vector2(99, 99) },
+      uMouseActive: { value: 0 },
+      uPixelRatio: { value: pixelRatio },
+      uBaseColor: { value: new THREE.Color("#94A3B8") },
+      uAccentColor: { value: new THREE.Color("#2563EB") },
+      uHoverColor: { value: new THREE.Color("#C26D1F") },
+      uOpacity: { value: 0.42 },
     };
-    resize();
 
-    const count = width < 768 ? 28 : 56;
-    const linkDist = width < 768 ? 105 : 135;
-    const linkDistSq = linkDist * linkDist;
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader: VERTEX_SHADER,
+      fragmentShader: FRAGMENT_SHADER,
+      transparent: true,
+      depthWrite: false,
+    });
 
-    const particles: Particle[] = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      r: 1.5 + (i % 3) * 0.55,
-      isAmber: i % 7 === 0,
-    }));
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
 
-    const pointer = { x: -9999, y: -9999, active: false };
-    const pointerRadiusSq = 150 * 150;
+    // Smooth input targets (only 3 scalar values updated on CPU per frame)
+    const targetMouse = new THREE.Vector2(99, 99);
+    const smoothMouse = new THREE.Vector2(0, 0);
+    let targetActive = 0;
+    let smoothActive = 0;
+    let targetScroll = 0;
+    let smoothScroll = 0;
 
     const handlePointerMove = (e: PointerEvent) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
+      targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      targetActive = 1;
     };
 
     const handlePointerLeave = () => {
-      pointer.active = false;
+      targetActive = 0;
+    };
+
+    const handleScroll = () => {
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      targetScroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    };
+
+    const handleResize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerleave", handlePointerLeave);
-    window.addEventListener("resize", resize);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize);
+    handleScroll();
 
+    const clock = new THREE.Clock();
     let rafId = 0;
 
-    const draw = () => {
-      if (document.hidden) {
-        rafId = requestAnimationFrame(draw);
-        return;
-      }
+    const animate = () => {
+      rafId = requestAnimationFrame(animate);
+      if (document.hidden) return;
+
+      const t = prefersReduced ? 0 : clock.getElapsedTime();
+
+      smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.12;
+      smoothMouse.y += (targetMouse.y - smoothMouse.y) * 0.12;
+      smoothActive += (targetActive - smoothActive) * 0.08;
+      smoothScroll += (targetScroll - smoothScroll) * 0.08;
+
+      uniforms.uTime.value = t;
+      uniforms.uScroll.value = smoothScroll;
+      uniforms.uMouse.value.copy(smoothMouse);
+      uniforms.uMouseActive.value = smoothActive;
 
       const dark = isDarkRef.current;
-      const blueRGB = dark ? "96, 165, 250" : "37, 99, 235";
-      const amberRGB = dark ? "232, 155, 76" : "194, 109, 31";
-      const lineRGB = dark ? "148, 163, 184" : "100, 116, 139";
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Update positions (minimal math, no trig per frame)
-      if (!prefersReduced) {
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-
-          // Subtle cursor push
-          if (pointer.active) {
-            const dx = p.x - pointer.x;
-            const dy = p.y - pointer.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq > 1 && distSq < pointerRadiusSq) {
-              const force = (1 - distSq / pointerRadiusSq) * 0.45;
-              p.x += (dx / Math.sqrt(distSq)) * force;
-              p.y += (dy / Math.sqrt(distSq)) * force;
-            }
-          }
-        }
+      if (dark) {
+        uniforms.uBaseColor.value.set("#475569");
+        uniforms.uAccentColor.value.set("#60A5FA");
+        uniforms.uHoverColor.value.set("#E89B4C");
+        uniforms.uOpacity.value = 0.5;
+      } else {
+        uniforms.uBaseColor.value.set("#94A3B8");
+        uniforms.uAccentColor.value.set("#2563EB");
+        uniforms.uHoverColor.value.set("#C26D1F");
+        uniforms.uOpacity.value = 0.44;
       }
 
-      // Draw faint hairline links between close particles
-      ctx.lineWidth = 0.8;
-      for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < linkDistSq) {
-            const alpha = (1 - distSq / linkDistSq) * (dark ? 0.16 : 0.13);
-            ctx.strokeStyle = `rgba(${lineRGB}, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Draw subtle cursor connection lines
-      if (pointer.active) {
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < pointerRadiusSq) {
-            const alpha = (1 - distSq / pointerRadiusSq) * 0.25;
-            ctx.strokeStyle = `rgba(${p.isAmber ? amberRGB : blueRGB}, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Draw dots
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        ctx.fillStyle = `rgba(${p.isAmber ? amberRGB : blueRGB}, ${
-          dark ? 0.55 : 0.45
-        })`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!prefersReduced) {
-        rafId = requestAnimationFrame(draw);
-      }
+      renderer.render(scene, camera);
     };
 
-    draw();
+    animate();
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", handlePointerLeave);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
+      ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none select-none"
+      className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
     />
   );
 }
