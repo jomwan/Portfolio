@@ -12,6 +12,7 @@ import {
 
 export default function LinkedInSection() {
   const { t } = useLanguage();
+  const li = t.ui.linkedin;
   const [iframeLoaded, setIframeLoaded] = useState(false);
 
   const profile = LINKEDIN_PROFILE;
@@ -28,7 +29,7 @@ export default function LinkedInSection() {
               {t.activity.section}
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">
-              Field notes &amp; updates
+              {li.heading}
             </h2>
           </div>
           <p className="text-sm text-muted max-w-md md:text-right">
@@ -58,11 +59,11 @@ export default function LinkedInSection() {
                     <div className="text-xs text-muted flex items-center gap-3 mt-0.5">
                       <span className="inline-flex items-center gap-1">
                         <MapPin size={11} />
-                        {profile.location}
+                        {t.activity.profile.location}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Users size={11} />
-                        {profile.connections}
+                        {t.activity.profile.connections}
                       </span>
                     </div>
                   </div>
@@ -74,36 +75,34 @@ export default function LinkedInSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-[#0a66c2] hover:bg-[#004182] text-white text-xs font-semibold transition-colors shrink-0"
                 >
-                  <span>Connect</span>
+                  <span>{li.connectBtn}</span>
                   <ArrowUpRight size={12} />
                 </a>
               </div>
 
               <p className="text-sm text-muted leading-relaxed">
-                {profile.about}
+                {li.aboutBio}
               </p>
 
               <dl className="divide-y divide-border border-y border-border text-xs">
                 <div className="py-3">
                   <dt className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-subtle">
-                    Current Role
+                    {li.currentRoleLabel}
                   </dt>
                   <dd className="mt-1 font-semibold text-foreground">
-                    {profile.experience.role} · {profile.experience.company}
+                    {li.roleTitle} · {li.companyName}
                   </dd>
-                  <dd className="text-muted mt-0.5">
-                    {profile.experience.period}
-                  </dd>
+                  <dd className="text-muted mt-0.5">{li.rolePeriod}</dd>
                 </div>
                 <div className="py-3">
                   <dt className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-subtle">
-                    Education
+                    {li.educationLabel}
                   </dt>
                   <dd className="mt-1 font-semibold text-foreground">
-                    {profile.education.degree}
+                    {li.degreeName}
                   </dd>
                   <dd className="text-muted mt-0.5">
-                    {profile.education.school} ({profile.education.gpa})
+                    {li.schoolName} ({profile.education.gpa})
                   </dd>
                 </div>
               </dl>
@@ -114,7 +113,7 @@ export default function LinkedInSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
               >
-                <span>View all updates on LinkedIn</span>
+                <span>{li.viewAllLink}</span>
                 <ArrowUpRight size={13} />
               </a>
             </SpotlightSurface>
@@ -125,7 +124,7 @@ export default function LinkedInSection() {
             <SpotlightSurface className="bg-surface backdrop-blur-[5px] border border-border rounded-lg p-5">
               <div className="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-border">
                 <span className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-subtle">
-                  Recent LinkedIn Post
+                  {li.recentPostLabel}
                 </span>
                 <a
                   href={profile.profileUrl}
@@ -133,7 +132,7 @@ export default function LinkedInSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-foreground transition-colors"
                 >
-                  <span>Open</span>
+                  <span>{li.openBtn}</span>
                   <ArrowUpRight size={12} />
                 </a>
               </div>
@@ -143,7 +142,7 @@ export default function LinkedInSection() {
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted z-10">
                     <Loader2 size={20} className="animate-spin text-accent" />
                     <span className="font-mono-tech text-xs">
-                      Loading LinkedIn post…
+                      {li.loadingPost}
                     </span>
                   </div>
                 )}

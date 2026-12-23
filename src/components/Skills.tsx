@@ -5,13 +5,10 @@ import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { ScrollCardReveal } from "@/components/motion/EditorialMotion";
 
-const CAPABILITY_INDEX = [
+const CAPABILITY_BASES = [
   {
     code: "A",
     accent: "#2563EB",
-    domain: "Data Engineering & Pipelines",
-    summary:
-      "Batch and streaming ingestion, Medallion Lakehouse layouts, ETL orchestration, and distributed replication.",
     tools: [
       "Python",
       "Apache Spark",
@@ -21,17 +18,11 @@ const CAPABILITY_INDEX = [
       "Pandas",
       "MLflow",
     ],
-    proof: [
-      { label: "Databricks Lakehouse", href: "/projects/databricks-fraud" },
-      { label: "HDFS Explorer", href: "/projects/hdfs" },
-    ],
+    hrefs: ["/projects/databricks-fraud", "/projects/hdfs"],
   },
   {
     code: "B",
     accent: "#C26D1F",
-    domain: "Databases & Multi-Tenant Architecture",
-    summary:
-      "Normalized relational modeling, row-level tenant isolation, non-blocking async drivers, and concurrency control.",
     tools: [
       "PostgreSQL (asyncpg)",
       "Async SQLAlchemy 2.0",
@@ -40,17 +31,11 @@ const CAPABILITY_INDEX = [
       "SQLite",
       "ChromaDB",
     ],
-    proof: [
-      { label: "School Intranet ERP", href: "/projects/intranet" },
-      { label: "golf-bookr", href: "/projects/golf" },
-    ],
+    hrefs: ["/projects/intranet", "/projects/golf"],
   },
   {
     code: "C",
     accent: "#2563EB",
-    domain: "Backend APIs & Web Interfaces",
-    summary:
-      "Typed REST services, bilingual localization, webhook automation, and calm interactive front-end engineering.",
     tools: [
       "FastAPI",
       "Astral uv",
@@ -60,17 +45,11 @@ const CAPABILITY_INDEX = [
       "Docker",
       "Tailwind CSS",
     ],
-    proof: [
-      { label: "School Intranet ERP", href: "/projects/intranet" },
-      { label: "16-Week Co-op Logbook", href: "/internship" },
-    ],
+    hrefs: ["/projects/intranet", "/internship"],
   },
   {
     code: "D",
     accent: "#C26D1F",
-    domain: "Machine Learning, Vision & ABM",
-    summary:
-      "Imbalanced classification ensembles, retrieval-augmented generation, real-time object segmentation, and graph simulation.",
     tools: [
       "Scikit-Learn",
       "PyTorch",
@@ -79,16 +58,26 @@ const CAPABILITY_INDEX = [
       "NetworkX",
       "Matplotlib",
     ],
-    proof: [
-      { label: "AuraVision (SmartAV)", href: "/projects/auravision" },
-      { label: "Fraud Classifier", href: "/projects/fraud" },
-      { label: "TikTok ABM", href: "/projects/tiktok" },
-    ],
+    hrefs: ["/projects/auravision", "/projects/fraud", "/projects/tiktok"],
   },
 ];
 
 export default function Skills() {
   const { t } = useLanguage();
+  const s = t.ui.skills;
+
+  const rows = CAPABILITY_BASES.map((base, idx) => {
+    const localized = s.rows[idx];
+    return {
+      ...base,
+      domain: localized?.domain || "",
+      summary: localized?.summary || "",
+      proof: base.hrefs.map((href, pIdx) => ({
+        href,
+        label: localized?.proofLabels[pIdx] || href,
+      })),
+    };
+  });
 
   return (
     <section
@@ -102,17 +91,16 @@ export default function Skills() {
               {t.skills.section}
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">
-              Stack tied to shipped work
+              {s.heading}
             </h2>
           </div>
           <p className="text-sm text-muted max-w-md md:text-right">
-            Every skill below links directly to the project where it was designed, tested, and shipped.
+            {s.subtitle}
           </p>
         </div>
 
-        {/* Clean Two-Column Capability Index (No logo soup marquee) */}
         <div className="divide-y divide-border border-b border-border">
-          {CAPABILITY_INDEX.map((row, idx) => (
+          {rows.map((row, idx) => (
             <ScrollCardReveal key={row.code} index={idx} y={18}>
               <div className="group py-8 px-3 -mx-3 rounded-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-start transition-colors duration-200 hover:bg-surface/75">
                 <div className="lg:col-span-4 flex items-baseline gap-3">
@@ -145,12 +133,12 @@ export default function Skills() {
 
                 <div className="lg:col-span-3 flex flex-col gap-1.5 lg:items-end lg:pt-0.5">
                   <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-subtle">
-                    Used in
+                    {s.usedIn}
                   </span>
                   <div className="flex flex-wrap lg:flex-col lg:items-end gap-x-4 gap-y-1">
                     {row.proof.map((p) => (
                       <Link
-                        key={p.label}
+                        key={p.href}
                         href={p.href}
                         className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
                       >

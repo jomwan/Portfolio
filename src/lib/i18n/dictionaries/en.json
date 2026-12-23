@@ -744,5 +744,449 @@
         "problems": []
       }
     ]
+  },
+  "ui": {
+    "navbar": {
+      "desk": "Desk",
+      "location": "Bangkok"
+    },
+    "hero": {
+      "roleMeta": "Data & Software Engineer · ICT @ Rangsit University",
+      "internMeta": "Software Intern @ HTZKKL",
+      "headlineStart": "Building",
+      "headlineHighlight": "reliable data systems,",
+      "headlineEnd": "relational databases, and software you can inspect live.",
+      "allProjectsBtn": "All 7 Projects",
+      "coopLogbookBtn": "Co-op Logbook"
+    },
+    "desk": {
+      "tag": "Interactive Desk",
+      "subtitle": "Five working simulators running directly in your browser.",
+      "hint": "Pick a system · run it inline or fullscreen",
+      "blueprintBtn": "Blueprint",
+      "fullscreenBtn": "Fullscreen",
+      "runningPrefix": "Running",
+      "specPrefix": "SPEC",
+      "runInlineBtn": "Run Live Inside Desk",
+      "caseStudyBtn": "Case Study",
+      "launchPrefix": "Launch",
+      "previewHint": "Preview · click frame to launch live simulator",
+      "loadingEngine": "Loading interactive engine…",
+      "systems": {
+        "hdfs": {
+          "label": "HDFS Replication",
+          "domain": "Distributed Storage",
+          "summary": "Inspect how a client write splits into 128 MB blocks, replicates 3× across racks, and recovers when a DataNode drops offline.",
+          "metrics": [
+            { "k": "Replication", "v": "3× across 2 racks" },
+            { "k": "Block Size", "v": "128 MB chunking" },
+            { "k": "Failover", "v": "NameNode re-balance" }
+          ],
+          "note": "Try killing a DataNode inside the live simulator to watch heartbeat monitoring reroute block replicas."
+        },
+        "golf": {
+          "label": "golf-bookr SQL",
+          "domain": "Relational Schema",
+          "summary": "Explore the normalized ERD, run SQL joins across courses and bookings, and simulate 50 concurrent tee-time reservations competing for one slot.",
+          "metrics": [
+            { "k": "Integrity", "v": "FK + unique constraints" },
+            { "k": "Isolation", "v": "Atomic slot locking" },
+            { "k": "Views", "v": "ERD · SQL · Race test" }
+          ],
+          "note": "Switch to the Concurrency tab to test transaction locking against duplicate booking attempts."
+        },
+        "fraud": {
+          "label": "Fraud Classifier",
+          "domain": "Anomaly Detection",
+          "summary": "Test transaction scoring across an imbalanced anomaly ensemble — inspecting precision, recall, and feature weights in real time.",
+          "metrics": [
+            { "k": "Paradigm", "v": "Supervised ensemble" },
+            { "k": "Imbalance", "v": "SMOTE + scaling" },
+            { "k": "Models", "v": "Isolation & Random Forest" }
+          ],
+          "note": "Adjust risk thresholds inside the engine to inspect false-positive vs. fraud-capture tradeoffs."
+        },
+        "tiktok": {
+          "label": "TikTok ABM",
+          "domain": "Network Simulation",
+          "summary": "Agent-based model simulating content recommendation loops, clustering, and viral diffusion across directed user graphs.",
+          "metrics": [
+            { "k": "Model", "v": "Agent-based state machine" },
+            { "k": "Topology", "v": "Directed graph" },
+            { "k": "Focus", "v": "Cascade thresholds" }
+          ],
+          "note": "Run simulation ticks to observe how recommendation weight shapes information cascades."
+        },
+        "auravision": {
+          "label": "AuraVision RAG",
+          "domain": "Spatial Vision AI",
+          "summary": "Assistive perception pipeline combining object segmentation, face recognition, and temporal vector memory queried with LlamaIndex RAG.",
+          "metrics": [
+            { "k": "Awareness", "v": "98.4% accuracy" },
+            { "k": "RAG Recall", "v": "< 150 ms" },
+            { "k": "Memory", "v": "Temporal ChromaDB" }
+          ],
+          "note": "Interactive spatial memory sandbox demonstrating scene parsing and natural-language recall."
+        }
+      }
+    },
+    "morph1": {
+      "step1": "01 / The Engineer",
+      "step2": "02 / Becomes System Blueprint",
+      "step3": "03 / Opens Case-Study Ledger",
+      "scrollHint": "Scroll to morph",
+      "roleCaption": "Data & Software Engineer · Bangkok",
+      "roleCaptionShort": "Data & Software Engineer",
+      "eyebrow2": "From Person → Architecture",
+      "eyebrow2Short": "Person → Architecture",
+      "headlineStart": "One engineer,",
+      "headlineHighlight": "end-to-end systems.",
+      "desc2": "Designing multi-tenant async databases, distributed pipelines, and live interactive simulations you can inspect directly in the browser.",
+      "eyebrow3": "Archive Ready · 01 — 07 Systems",
+      "eyebrow3Short": "Archive Ready · 01 — 07",
+      "title3": "Explore the Case-Study Ledger below",
+      "title3Short": "Explore the Case-Study Ledger",
+      "coopBtn": "Co-op Journal",
+      "coopBtnShort": "Co-op",
+      "indexBtn": "View Index",
+      "bottomHint": "Portrait → blueprint → index header"
+    },
+    "morph2": {
+      "phase1": "01 / Featured Archive Deck",
+      "phase2": "02 / Unfolds Into Showcase",
+      "phase3": "03 / Collapses Into Ledger Rows",
+      "modeLabel": "3-Card Fan → Strip → Index",
+      "openBtn": "Open",
+      "bottomHint": "Full interactive 01 — 07 ledger sits right below",
+      "cards": [
+        {
+          "title": "School Intranet ERP",
+          "metric": "Multi-Tenant Async Engine"
+        },
+        {
+          "title": "AuraVision (SmartAV)",
+          "metric": "98.4% Spatial AI · <150ms RAG"
+        },
+        {
+          "title": "golf-bookr",
+          "metric": "ACID Transaction Booking Schema"
+        }
+      ]
+    },
+    "ledger": {
+      "eyebrow": "Selected Index · 01 — 07",
+      "heading": "Case-Study Ledger",
+      "filters": {
+        "all": "All Systems",
+        "systems": "Systems & DB",
+        "data": "Data & ML",
+        "ai": "AI & Simulation"
+      },
+      "colNo": "No.",
+      "colSystem": "System",
+      "colFocus": "Primary Focus",
+      "colYear": "Year",
+      "sandboxBadge": "sandbox",
+      "readCaseStudy": "Read Case Study",
+      "liveSandbox": "Live Sandbox",
+      "coopLogbook": "Co-op Logbook",
+      "codeBtn": "Code",
+      "shortTitles": {
+        "intranet": "School Intranet ERP",
+        "auravision": "AuraVision (SmartAV)",
+        "golf": "golf-bookr",
+        "tiktok": "TikTok ABM",
+        "hdfs": "HDFS Explorer",
+        "fraud": "Fraud Classifier",
+        "databricks-fraud": "Databricks Lakehouse"
+      },
+      "focusLabels": {
+        "intranet": "Multi-Tenant Async Engine",
+        "auravision": "Spatial AI Engine",
+        "golf": "Relational Schema",
+        "tiktok": "Network ABM Modeling",
+        "hdfs": "Distributed Storage Hub",
+        "fraud": "High-Precision Pipeline",
+        "databricks-fraud": "Databricks Medallion Hub"
+      }
+    },
+    "about": {
+      "heading": "Engineering notes & background"
+    },
+    "skills": {
+      "heading": "Stack tied to shipped work",
+      "subtitle": "Every skill below links directly to the project where it was designed, tested, and shipped.",
+      "usedIn": "Used in",
+      "rows": [
+        {
+          "domain": "Data Engineering & Pipelines",
+          "summary": "Batch and streaming ingestion, Medallion Lakehouse layouts, ETL orchestration, and distributed replication.",
+          "proofLabels": ["Databricks Lakehouse", "HDFS Explorer"]
+        },
+        {
+          "domain": "Databases & Multi-Tenant Architecture",
+          "summary": "Normalized relational modeling, row-level tenant isolation, non-blocking async drivers, and concurrency control.",
+          "proofLabels": ["School Intranet ERP", "golf-bookr"]
+        },
+        {
+          "domain": "Backend APIs & Web Interfaces",
+          "summary": "Typed REST services, bilingual localization, webhook automation, and calm interactive front-end engineering.",
+          "proofLabels": ["School Intranet ERP", "16-Week Co-op Logbook"]
+        },
+        {
+          "domain": "Machine Learning, Vision & ABM",
+          "summary": "Imbalanced classification ensembles, retrieval-augmented generation, real-time object segmentation, and graph simulation.",
+          "proofLabels": ["AuraVision (SmartAV)", "Fraud Classifier", "TikTok ABM"]
+        }
+      ]
+    },
+    "timeline": {
+      "heading": "Timeline & credentials",
+      "subtitle": "Academic coursework, verified Cisco data certificates, and co-op engineering experience.",
+      "coop": {
+        "tag": "Experience",
+        "title": "Software Engineering Intern",
+        "org": "HTZKKL (RSU Form ICTCE04 Co-op · 16 Weeks)",
+        "location": "Bangkok, Thailand",
+        "desc": "Engineered a multi-tenant school management intranet with FastAPI, Async SQLAlchemy 2.0, PostgreSQL (asyncpg), Next.js, bilingual EN/MM localization, and automated Telegram & Viber alerts.",
+        "linkLabel": "Open 16-Week Co-op Journal"
+      },
+      "badges": [
+        "3.56 GPA · 4.00 Latest Term",
+        "Verified Cisco Credentials",
+        "Science & Mathematics"
+      ],
+      "certLabels": {
+        "gpa": "GPA & Coursework PDF",
+        "ds": "Data Science Certificate",
+        "da": "Data Analytics Certificate"
+      }
+    },
+    "linkedin": {
+      "heading": "Field notes & updates",
+      "connectBtn": "Connect",
+      "aboutBio": "ICT student at Rangsit University International College and Full-Stack Software Engineering Intern at HTZKKL Technologies. Building multi-tenant enterprise platforms, asynchronous data pipelines, and analytical simulations.",
+      "currentRoleLabel": "Current Role",
+      "roleTitle": "Full-Stack Software Engineering Intern",
+      "companyName": "HTZKKL Technologies Co., Ltd.",
+      "rolePeriod": "Sep 2026 — Present · Bangkok",
+      "educationLabel": "Education",
+      "degreeName": "B.Sc. in Information & Communication Technology",
+      "schoolName": "Rangsit University International College",
+      "viewAllLink": "View all updates on LinkedIn",
+      "recentPostLabel": "Recent LinkedIn Post",
+      "openBtn": "Open",
+      "loadingPost": "Loading LinkedIn post…"
+    },
+    "footer": {
+      "heading": "Open to data & software engineering roles.",
+      "copied": "Copied",
+      "tagline": "Data engineering, relational databases, and interactive software — Bangkok, Thailand.",
+      "colIndex": "Index",
+      "linkDesk": "Interactive Desk",
+      "linkLedger": "Case-Study Ledger",
+      "linkNotes": "Engineering Notes",
+      "linkStack": "Stack & Proof",
+      "colDirect": "Direct Links",
+      "linkCoop": "RSU Co-op Journal",
+      "linkIntranet": "School Intranet ERP",
+      "linkHdfs": "HDFS Simulator",
+      "linkAura": "AuraVision Sandbox",
+      "colElsewhere": "Elsewhere"
+    },
+    "caseStudy": {
+      "notFound": "Project not found",
+      "returnHome": "Return to Home",
+      "backToLedger": "Back to Case-Study Ledger",
+      "openCoop": "Open Co-op Logbook",
+      "launchSandbox": "Launch Live Sandbox",
+      "sourceCode": "Source Code",
+      "architecture": "Architecture",
+      "exit": "Exit",
+      "interactiveSandbox": "Interactive Sandbox",
+      "initSandbox": "Initializing Sandbox",
+      "simUnavailable": "Simulator Unavailable",
+      "simUnavailableDesc": "No live simulator is configured for this project."
+    },
+    "coopExtra": {
+      "accreditedBtn": "RSU ICTCE04 Accredited",
+      "hrsUnit": "hrs",
+      "minUnit": "min",
+      "paceUnit": "h/wk",
+      "downloadPdf": "Download ICTCE04 PDF",
+      "guidelinesTag": "Form ICTCE04 Guidelines",
+      "studentLabel": "Student:",
+      "programLabel": "Program:",
+      "programValue": "B.Sc. in ICT",
+      "employerLabel": "Employer:",
+      "requirementLabel": "Requirement:",
+      "requirementValue": "16 Weeks / 560 Hours",
+      "loggedLabel": "Logged:",
+      "loggedValue": "6 Weeks (240 / 560 Hours)"
+    },
+    "cmd": {
+      "placeholder": "Jump to project, section, or action...",
+      "noMatch": "No matching commands.",
+      "home": "Home",
+      "coop": "Internship Co-op Journal (RSU ICTCE04)",
+      "emailCopied": "Email Copied",
+      "copyEmail": "Copy Email",
+      "lightMode": "Switch to Light Mode",
+      "darkMode": "Switch to Dark Mode",
+      "switchToTh": "Switch Language to Thai (TH)",
+      "switchToEn": "Switch Language to English (EN)",
+      "launchAura": "Launch AuraVision Live Sandbox",
+      "navHint": "↑↓ Navigate · ↵ Select",
+      "menuHint": "⌘K Command Menu"
+    },
+    "projectSpecs": {
+      "intranet": {
+        "tag": "Enterprise Platform",
+        "metrics": [
+          { "label": "Persistence Layer", "value": "Async SQLAlchemy 2.0" },
+          { "label": "Database Driver", "value": "PostgreSQL (asyncpg)" },
+          { "label": "Multi-Tenancy", "value": "Row-Level Scoped" },
+          { "label": "Dependency Tool", "value": "Astral uv" }
+        ],
+        "architecture": [
+          {
+            "title": "Multi-Tenant Isolation & Asyncpg",
+            "desc": "Enforces strict school_id row-level tenant boundary scoping across all queries using Async SQLAlchemy 2.0 and non-blocking asyncpg connections.",
+            "type": "database"
+          },
+          {
+            "title": "Full-Stack Bilingual i18n & Webhooks",
+            "desc": "Coordinates English & Myanmar Unicode translations with localized schema fields, automated Telegram/Viber bot webhooks, and A4 printable dossiers.",
+            "type": "pipeline"
+          }
+        ]
+      },
+      "auravision": {
+        "tag": "Computer Vision",
+        "metrics": [
+          { "label": "Spatial Awareness", "value": "98.4% Acc." },
+          { "label": "RAG Recall Speed", "value": "<150ms" },
+          { "label": "Neural Model", "value": "YOLOE + FaceNet" },
+          { "label": "Memory Retention", "value": "Temporal Vector" }
+        ],
+        "architecture": [
+          {
+            "title": "Environmental Perception Engine",
+            "desc": "Performs low-latency object detection, segmentation, and face recognition via optimized local models to track spatial hazards and landmarks.",
+            "type": "model"
+          },
+          {
+            "title": "Temporal-Spatial Memory (RAG)",
+            "desc": "Constructs a vector space representing the user's historical movements and observed surroundings, queried via LlamaIndex RAG over ChromaDB.",
+            "type": "pipeline"
+          }
+        ]
+      },
+      "golf": {
+        "tag": "Database Design",
+        "metrics": [
+          { "label": "Database Design", "value": "Relational" },
+          { "label": "Concurrency Control", "value": "Transaction-safe" },
+          { "label": "Search Optimization", "value": "Indexed Querying" },
+          { "label": "State Synchronization", "value": "Real-time" }
+        ],
+        "architecture": [
+          {
+            "title": "Relational Database Schema",
+            "desc": "Designed structured tables with primary/foreign key relationships and appropriate constraints to model course inventory, users, and bookings.",
+            "type": "database"
+          },
+          {
+            "title": "Transaction Concurrency",
+            "desc": "Implemented atomic slot validation logic to prevent race conditions and dual-bookings during high-traffic booking windows.",
+            "type": "pipeline"
+          }
+        ]
+      },
+      "tiktok": {
+        "tag": "Data Modeling",
+        "metrics": [
+          { "label": "Modeling Paradigm", "value": "Agent-Based" },
+          { "label": "Data Structure", "value": "Network Graph" },
+          { "label": "Data Pipeline", "value": "Pandas" },
+          { "label": "Simulation Speed", "value": "Optimized" }
+        ],
+        "architecture": [
+          {
+            "title": "Agent-Based Engine",
+            "desc": "Constructed dynamic behavioral state machines for individual user agents to simulate content consumption and sharing patterns.",
+            "type": "model"
+          },
+          {
+            "title": "Network Graph Analysis",
+            "desc": "Analyzed network clustering, information cascades, and virality thresholds using directed graph structures in NetworkX.",
+            "type": "analytics"
+          }
+        ]
+      },
+      "hdfs": {
+        "tag": "Distributed Systems",
+        "metrics": [
+          { "label": "Storage Architecture", "value": "Distributed" },
+          { "label": "Simulation State", "value": "Multi-Node" },
+          { "label": "Replication Factor", "value": "3x Simulated" },
+          { "label": "Data Visualizer", "value": "Real-time Node" }
+        ],
+        "architecture": [
+          {
+            "title": "Distributed Replication Model",
+            "desc": "Simulated HDFS chunk division, block replication across multiple DataNodes, and automatic failover handling mechanisms.",
+            "type": "storage"
+          },
+          {
+            "title": "Analytical Operations Panel",
+            "desc": "Created a visual simulation mapping client read/write operations to Active/Standby NameNodes and corresponding DataNode maps.",
+            "type": "database"
+          }
+        ]
+      },
+      "fraud": {
+        "tag": "Machine Learning",
+        "metrics": [
+          { "label": "Target Metric", "value": "F1-Score / Precision" },
+          { "label": "Data Pipeline", "value": "Feature Scaled" },
+          { "label": "Classification", "value": "Supervised ML" },
+          { "label": "Model Type", "value": "Anomaly Ensemble" }
+        ],
+        "architecture": [
+          {
+            "title": "ML Training Pipeline",
+            "desc": "Constructed complete data pipelines from raw financial ingestion to feature engineering, SMOTE oversampling, and scaling.",
+            "type": "pipeline"
+          },
+          {
+            "title": "Anomaly Ensemble",
+            "desc": "Developed and tuned Isolation Forest and Random Forest classifiers to maximize precision and recall under extreme class imbalance.",
+            "type": "model"
+          }
+        ]
+      },
+      "databricks-fraud": {
+        "tag": "Cloud Data Lake",
+        "metrics": [
+          { "label": "Infrastructure", "value": "Databricks Cloud" },
+          { "label": "Storage Layout", "value": "Delta Lake (Medallion)" },
+          { "label": "ML Lifecycle", "value": "MLflow Registry" },
+          { "label": "Engine", "value": "PySpark Streaming" }
+        ],
+        "architecture": [
+          {
+            "title": "Medallion Lakehouse Structure",
+            "desc": "Ingests raw JSON transactions into Bronze Delta tables, runs validations and joins to form Silver cleaned tables, and aggregates fraud KPI dimensions into Gold analytics tables.",
+            "type": "pipeline"
+          },
+          {
+            "title": "Distributed MLflow Pipeline",
+            "desc": "Uses PySpark for parallel feature preprocessing and model training, logging metrics and registering the champion model inside the Databricks MLflow workspace.",
+            "type": "model"
+          }
+        ]
+      }
+    }
   }
 }

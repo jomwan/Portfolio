@@ -29,7 +29,7 @@ export default function Navbar() {
   const isHome = pathname === "/";
 
   const links = [
-    { label: "Desk", href: isHome ? "#desk" : "/#desk" },
+    { label: t.ui.navbar.desk, href: isHome ? "#desk" : "/#desk" },
     { label: t.navbar.projects, href: isHome ? "#projects" : "/#projects" },
     { label: t.navbar.about, href: isHome ? "#about" : "/#about" },
     { label: t.navbar.skills, href: isHome ? "#skills" : "/#skills" },
@@ -55,7 +55,7 @@ export default function Navbar() {
             {PERSONAL.name}
           </span>
           <span className="hidden md:inline font-mono-tech text-[11px] text-subtle">
-            {PERSONAL.nickname} · Bangkok
+            {PERSONAL.nickname} · {t.ui.navbar.location}
           </span>
         </Link>
 

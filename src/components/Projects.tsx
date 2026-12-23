@@ -366,31 +366,40 @@ export const VORTEX_META: Record<string, ProjectBrandMeta> = {
 };
 
 type FilterKey = "all" | "systems" | "data" | "ai";
-
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "All Systems" },
-  { key: "systems", label: "Systems & DB" },
-  { key: "data", label: "Data & ML" },
-  { key: "ai", label: "AI & Simulation" },
-];
+type ProjectSpecId = keyof typeof VORTEX_META &
+  ("intranet" | "auravision" | "golf" | "tiktok" | "hdfs" | "fraud" | "databricks-fraud");
 
 export default function Projects() {
   const { t } = useLanguage();
+  const l = t.ui.ledger;
   const [filter, setFilter] = useState<FilterKey>("all");
   const [selectedId, setSelectedId] = useState<string>(projects[0].id);
 
+  const filters: { key: FilterKey; label: string }[] = [
+    { key: "all", label: l.filters.all },
+    { key: "systems", label: l.filters.systems },
+    { key: "data", label: l.filters.data },
+    { key: "ai", label: l.filters.ai },
+  ];
+
   const enriched = useMemo(() => {
     return projects.map((proj, idx) => {
+      const pid = proj.id as ProjectSpecId;
       const meta = VORTEX_META[proj.id];
+      const spec = t.ui.projectSpecs[pid];
       return {
         ...proj,
         indexStr: String(idx + 1).padStart(2, "0"),
         title: t.projects.items[idx]?.title || proj.title,
         desc: t.projects.items[idx]?.desc || proj.desc,
+        shortTitle: l.shortTitles[pid] || meta.shortTitle,
+        focusLabel: l.focusLabels[pid] || proj.metric,
+        primaryTag: spec?.tag || proj.tags[0],
+        metrics: spec?.metrics || proj.metrics,
         meta,
       };
     });
-  }, [t.projects.items]);
+  }, [t.projects.items, t.ui.projectSpecs, l.shortTitles, l.focusLabels]);
 
   const filtered = useMemo(() => {
     if (filter === "all") return enriched;
@@ -412,15 +421,15 @@ export default function Projects() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-border">
           <div className="space-y-2">
             <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
-              Selected Index · 01 — 07
+              {l.eyebrow}
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">
-              Case-Study Ledger
+              {l.heading}
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            {FILTERS.map((f) => {
+            {filters.map((f) => {
               const isSelected = filter === f.key;
               return (
                 <button
@@ -452,10 +461,10 @@ export default function Projects() {
           {/* Left 7 Cols: Crisp Table Rows */}
           <div className="lg:col-span-7">
             <div className="hidden sm:grid grid-cols-12 gap-3 py-3 border-b border-border font-mono-tech text-[10px] uppercase tracking-[0.1em] text-subtle">
-              <div className="col-span-1">No.</div>
-              <div className="col-span-5">System</div>
-              <div className="col-span-4">Primary Focus</div>
-              <div className="col-span-2 text-right">Year</div>
+              <div className="col-span-1">{l.colNo}</div>
+              <div className="col-span-5">{l.colSystem}</div>
+              <div className="col-span-4">{l.colFocus}</div>
+              <div className="col-span-2 text-right">{l.colYear}</div>
             </div>
 
             <div className="divide-y divide-border border-b border-border">
@@ -490,21 +499,21 @@ export default function Projects() {
                               isActive ? "text-accent" : "text-foreground"
                             }`}
                           >
-                            {item.meta.shortTitle}
+                            {item.shortTitle}
                           </span>
                           {item.meta.hasSandbox && (
                             <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-secondary-soft text-secondary">
-                              sandbox
+                              {l.sandboxBadge}
                             </span>
                           )}
                         </div>
                         <p className="text-xs text-muted line-clamp-1 sm:hidden">
-                          {item.metric}
+                          {item.focusLabel}
                         </p>
                       </div>
 
                       <div className="sm:col-span-4 text-xs text-muted flex items-center">
-                        <span>{item.metric}</span>
+                        <span>{item.focusLabel}</span>
                       </div>
 
                       <div className="sm:col-span-2 flex sm:justify-end items-center gap-2 font-mono-tech text-xs text-subtle">
@@ -512,7 +521,7 @@ export default function Projects() {
                         <Link
                           href={`/projects/${item.id}`}
                           onClick={(e) => e.stopPropagation()}
-                          aria-label={`Open ${item.meta.shortTitle}`}
+                          aria-label={`Open ${item.shortTitle}`}
                           className="text-muted hover:text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         >
                           <ArrowUpRight size={14} />
@@ -552,10 +561,10 @@ export default function Projects() {
                   <div className="p-5 sm:p-6 space-y-4">
                     <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px] text-subtle">
                       <span>
-                        NO. {active.indexStr} · {active.meta.year}
+                        {l.colNo} {active.indexStr} · {active.meta.year}
                       </span>
                       <span className="text-accent font-medium">
-                        {active.tags[0]}
+                        {active.primaryTag}
                       </span>
                     </div>
 
@@ -596,7 +605,7 @@ export default function Projects() {
                         href={`/projects/${active.id}`}
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-primary-fg text-xs font-semibold hover:opacity-90 transition-opacity"
                       >
-                        <span>Read Case Study</span>
+                        <span>{l.readCaseStudy}</span>
                         <ArrowUpRight size={13} />
                       </Link>
 
@@ -606,14 +615,14 @@ export default function Projects() {
                           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-border-strong bg-surface hover:bg-background-alt text-xs font-semibold text-foreground transition-colors"
                         >
                           <Play size={11} />
-                          <span>Live Sandbox</span>
+                          <span>{l.liveSandbox}</span>
                         </Link>
                       ) : isInternalLive ? (
                         <Link
                           href="/internship"
                           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-border-strong bg-surface hover:bg-background-alt text-xs font-semibold text-foreground transition-colors"
                         >
-                          <span>Co-op Logbook</span>
+                          <span>{l.coopLogbook}</span>
                           <ArrowUpRight size={12} />
                         </Link>
                       ) : null}
@@ -623,11 +632,11 @@ export default function Projects() {
                           href={active.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label="Source code"
+                          aria-label={l.codeBtn}
                           className="inline-flex items-center gap-1 px-2.5 py-2 rounded-md text-xs text-muted hover:text-foreground transition-colors ml-auto"
                         >
                           <Code size={14} />
-                          <span>Code</span>
+                          <span>{l.codeBtn}</span>
                         </a>
                       )}
                     </div>

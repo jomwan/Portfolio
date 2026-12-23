@@ -11,55 +11,9 @@ import {
   SpotlightSurface,
 } from "@/components/motion/EditorialMotion";
 
-const baseEducations = [
-  {
-    index: "01",
-    badge: "3.56 GPA · 4.00 Latest Term",
-    degree: "Bachelor in Information and Communication Technology",
-    school: "Rangsit University International College",
-    location: "Pathum Thani, Thailand",
-    period: "2023 — Present",
-    desc: "Pursuing a major in Information and Communication Technology (ICT) with a Cumulative GPA of 3.56 (highlighted by a perfect 4.00 GPA in the final semester). Core coursework covers Data Science, Big Data Analytics, Machine Learning, Data Structures & Algorithms, and Mobile Applications Implementation.",
-    links: [
-      {
-        label: "GPA & Coursework PDF",
-        url: "/cert/GPA%20and%20Relevant%20Coursework.pdf",
-      },
-    ] as EducationLink[],
-  },
-  {
-    index: "02",
-    badge: "Verified Cisco Credentials",
-    degree: "Certified Data Specialist",
-    school: "Cisco Networking Academy (NetAcad)",
-    location: "Online E-Learning Platform",
-    period: "2024 — Present",
-    desc: "Successfully earned credentials including 'Data Science Essentials with Python' and 'Data Analytics Essentials', establishing a strong foundation in modern data pipelines.",
-    links: [
-      {
-        label: "Data Science Certificate",
-        url: "/cert/Data_Science_Essentials_with_Python_certificate.pdf",
-      },
-      {
-        label: "Data Analytics Certificate",
-        url: "/cert/Data_Analytics_Essentials_certificate.pdf",
-      },
-    ] as EducationLink[],
-  },
-  {
-    index: "03",
-    badge: "Science & Mathematics",
-    degree: "High School Diploma",
-    school: "La Minn Eain, Private High School",
-    location: "Taunggyi, South Shan State, Myanmar",
-    period: "2017 — 2019",
-    desc: "Graduated with a focus on Mathematics and Science, building a robust analytical foundation.",
-    links: [] as EducationLink[],
-  },
-];
-
 export default function Educations() {
   const { t } = useLanguage();
+  const tl = t.ui.timeline;
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -67,36 +21,50 @@ export default function Educations() {
   });
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-  const educationItems = baseEducations.map((base, i) => ({
-    ...base,
-    ...(t.educations.items[i] || {}),
-    links: base.links,
-  }));
+  const certLinksByIdx: EducationLink[][] = [
+    [
+      {
+        label: tl.certLabels.gpa,
+        url: "/cert/GPA%20and%20Relevant%20Coursework.pdf",
+      },
+    ],
+    [
+      {
+        label: tl.certLabels.ds,
+        url: "/cert/Data_Science_Essentials_with_Python_certificate.pdf",
+      },
+      {
+        label: tl.certLabels.da,
+        url: "/cert/Data_Analytics_Essentials_certificate.pdf",
+      },
+    ],
+    [],
+  ];
 
   const timeline = [
     {
       key: "coop",
       period: "2026",
-      tag: "Experience",
+      tag: tl.coop.tag,
       tagAccent: true,
-      title: "Software Engineering Intern",
-      org: "HTZKKL (RSU Form ICTCE04 Co-op · 16 Weeks)",
-      location: "Bangkok, Thailand",
-      desc: "Engineered a multi-tenant school management intranet with FastAPI, Async SQLAlchemy 2.0, PostgreSQL (asyncpg), Next.js, bilingual EN/MM localization, and automated Telegram & Viber alerts.",
-      internalLink: { label: "Open 16-Week Co-op Journal", href: "/internship" },
+      title: tl.coop.title,
+      org: tl.coop.org,
+      location: tl.coop.location,
+      desc: tl.coop.desc,
+      internalLink: { label: tl.coop.linkLabel, href: "/internship" },
       links: [] as EducationLink[],
     },
-    ...educationItems.map((edu) => ({
-      key: edu.index,
+    ...t.educations.items.map((edu, idx) => ({
+      key: `edu-${idx}`,
       period: edu.period,
-      tag: edu.badge,
+      tag: tl.badges[idx] || "",
       tagAccent: false,
       title: edu.degree,
       org: edu.school,
       location: edu.location,
       desc: edu.desc,
       internalLink: null as null | { label: string; href: string },
-      links: edu.links,
+      links: certLinksByIdx[idx] || [],
     })),
   ];
 
@@ -113,39 +81,41 @@ export default function Educations() {
               {t.educations.section}
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground leading-tight">
-              Timeline &amp; credentials
+              {tl.heading}
             </h2>
             <p className="text-sm text-muted leading-relaxed pt-2">
-              Academic coursework, verified Cisco data certificates, and co-op engineering experience.
+              {tl.subtitle}
             </p>
           </div>
 
-          {/* Right Vertical Drafting Timeline (line draws in on scroll) */}
+          {/* Right Vertical Drafting Timeline */}
           <div
             ref={timelineRef}
             className="lg:col-span-8 relative pl-6 sm:pl-10 space-y-12"
           >
-            {/* Base hairline */}
             <div
               aria-hidden="true"
               className="absolute left-0 top-0 bottom-0 w-px bg-border"
             />
-            {/* Scroll-linked blue drafting line */}
             <motion.div
               aria-hidden="true"
               style={{ scaleY: lineScaleY }}
               className="absolute left-0 top-0 bottom-0 w-[2px] -ml-[0.5px] bg-accent origin-top"
             />
+
             {timeline.map((item, idx) => (
-              <ScrollCardReveal key={item.key} index={idx} y={20} className="relative">
-                {/* Timeline Tick Dot (outside SpotlightSurface so overflow-hidden never clips it) */}
+              <ScrollCardReveal
+                key={item.key}
+                index={idx}
+                y={20}
+                className="relative"
+              >
                 <span
                   className={`absolute -left-[29px] sm:-left-[45px] top-6 w-2.5 h-2.5 rounded-full border-2 border-surface z-10 ${
                     item.tagAccent ? "bg-secondary" : "bg-accent"
                   }`}
                 />
                 <SpotlightSurface className="p-5 sm:p-6 rounded-lg border border-border bg-surface backdrop-blur-[5px] space-y-3 transition-transform duration-200 hover:-translate-y-0.5">
-
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-tech text-[11px]">
                     <span className="font-semibold text-foreground">
                       {item.period}

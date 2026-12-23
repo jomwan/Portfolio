@@ -25,7 +25,7 @@ export default function About() {
                 {t.about.section}
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.028em] text-foreground leading-tight">
-                Engineering notes &amp; background
+                {t.ui.about.heading}
               </h2>
             </div>
 

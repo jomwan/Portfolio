@@ -56,12 +56,13 @@ const FraudSimulator = dynamic(
 );
 
 function SimulatorLoader({ name }: { name: string }) {
+  const { t } = useLanguage();
   return (
     <div className="flex-grow flex flex-col items-center justify-center bg-background text-foreground space-y-4">
       <div className="w-8 h-8 rounded-full border-2 border-border-strong border-t-foreground animate-spin" />
       <div className="text-center space-y-1">
         <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-subtle">
-          Initializing Sandbox
+          {t.ui.caseStudy.initSandbox}
         </p>
         <h3 className="text-sm font-medium text-foreground">{name}</h3>
       </div>
@@ -73,6 +74,7 @@ export default function ProjectDemoPage() {
   const params = useParams();
   const router = useRouter();
   const { t } = useLanguage();
+  const cs = t.ui.caseStudy;
   const id = params?.id as string;
   const [hasAccepted, setHasAccepted] = useState(false);
 
@@ -81,9 +83,9 @@ export default function ProjectDemoPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
         <div className="text-center space-y-3">
-          <h1 className="text-xl font-semibold">Project not found</h1>
+          <h1 className="text-xl font-semibold">{cs.notFound}</h1>
           <Link href="/" className="text-xs text-muted hover:text-foreground underline">
-            Return to Home
+            {cs.returnHome}
           </Link>
         </div>
       </div>
@@ -110,9 +112,9 @@ export default function ProjectDemoPage() {
         return (
           <div className="flex-grow flex flex-col items-center justify-center text-center p-6 space-y-3 bg-background">
             <AlertTriangle className="text-muted" size={32} />
-            <h2 className="text-lg font-semibold">Simulator Unavailable</h2>
+            <h2 className="text-lg font-semibold">{cs.simUnavailable}</h2>
             <p className="text-xs text-muted max-w-md">
-              No live simulator is configured for this project.
+              {cs.simUnavailableDesc}
             </p>
           </div>
         );
@@ -129,7 +131,7 @@ export default function ProjectDemoPage() {
             className="flex items-center gap-1.5 text-xs text-muted hover:text-foreground transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft size={14} />
-            <span>Exit</span>
+            <span>{cs.exit}</span>
           </button>
           <div className="w-[1px] h-4 bg-border" />
           <span className="text-xs font-medium text-foreground truncate">
@@ -138,7 +140,7 @@ export default function ProjectDemoPage() {
         </div>
 
         <span className="hidden sm:inline font-mono-tech text-[10px] uppercase tracking-[0.14em] text-subtle">
-          Interactive Sandbox
+          {cs.interactiveSandbox}
         </span>
       </header>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,10 +17,11 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { PERSONAL, SOCIAL_LINKS } from "@/lib/constants";
 
 function DeskLoader() {
+  const { t } = useLanguage();
   return (
     <div className="h-[540px] flex flex-col items-center justify-center gap-3 bg-surface text-muted">
       <Loader2 size={20} className="animate-spin text-accent" />
-      <span className="font-mono-tech text-xs">Loading interactive engine…</span>
+      <span className="font-mono-tech text-xs">{t.ui.desk.loadingEngine}</span>
     </div>
   );
 }
@@ -46,110 +47,55 @@ const AuraVisionSimulator = dynamic(
   { ssr: false, loading: DeskLoader }
 );
 
-interface DeskSystem {
-  id: string;
+type DeskId = "hdfs" | "golf" | "fraud" | "tiktok" | "auravision";
+
+const DESK_BASES: {
+  id: DeskId;
   code: string;
-  label: string;
-  domain: string;
-  summary: string;
   image: string;
   stack: string[];
-  metrics: { k: string; v: string }[];
-  note: string;
   renderSim: () => React.ReactNode;
-}
-
-const DESK_SYSTEMS: DeskSystem[] = [
+}[] = [
   {
     id: "hdfs",
     code: "01",
-    label: "HDFS Replication",
-    domain: "Distributed Storage",
-    summary:
-      "Inspect how a client write splits into 128 MB blocks, replicates 3× across racks, and recovers when a DataNode drops offline.",
     image: "/projects/etl.png",
     stack: ["Distributed Systems", "JSON Replication", "JavaScript"],
-    metrics: [
-      { k: "Replication", v: "3× across 2 racks" },
-      { k: "Block Size", v: "128 MB chunking" },
-      { k: "Failover", v: "NameNode re-balance" },
-    ],
-    note: "Try killing a DataNode inside the live simulator to watch heartbeat monitoring reroute block replicas.",
     renderSim: () => <HDFSSimulator />,
   },
   {
     id: "golf",
     code: "02",
-    label: "golf-bookr SQL",
-    domain: "Relational Schema",
-    summary:
-      "Explore the normalized ERD, run SQL joins across courses and bookings, and simulate 50 concurrent tee-time reservations competing for one slot.",
     image: "/projects/golf_preview.png",
     stack: ["Relational DB", "SQL Transactions", "Concurrency"],
-    metrics: [
-      { k: "Integrity", v: "FK + unique constraints" },
-      { k: "Isolation", v: "Atomic slot locking" },
-      { k: "Views", v: "ERD · SQL · Race test" },
-    ],
-    note: "Switch to the Concurrency tab to test transaction locking against duplicate booking attempts.",
     renderSim: () => <GolfSimulator />,
   },
   {
     id: "fraud",
     code: "03",
-    label: "Fraud Classifier",
-    domain: "Anomaly Detection",
-    summary:
-      "Test transaction scoring across an imbalanced anomaly ensemble — inspecting precision, recall, and feature weights in real time.",
     image: "/projects/fraud.png",
     stack: ["Python", "Scikit-Learn", "Pandas", "SMOTE"],
-    metrics: [
-      { k: "Paradigm", v: "Supervised ensemble" },
-      { k: "Imbalance", v: "SMOTE + scaling" },
-      { k: "Models", v: "Isolation & Random Forest" },
-    ],
-    note: "Adjust risk thresholds inside the engine to inspect false-positive vs. fraud-capture tradeoffs.",
     renderSim: () => <FraudSimulator />,
   },
   {
     id: "tiktok",
     code: "04",
-    label: "TikTok ABM",
-    domain: "Network Simulation",
-    summary:
-      "Agent-based model simulating content recommendation loops, clustering, and viral diffusion across directed user graphs.",
     image: "/projects/llm.png",
     stack: ["Python", "NetworkX", "Pandas", "Matplotlib"],
-    metrics: [
-      { k: "Model", v: "Agent-based state machine" },
-      { k: "Topology", v: "Directed graph" },
-      { k: "Focus", v: "Cascade thresholds" },
-    ],
-    note: "Run simulation ticks to observe how recommendation weight shapes information cascades.",
     renderSim: () => <TikTokSimulator />,
   },
   {
     id: "auravision",
     code: "05",
-    label: "AuraVision RAG",
-    domain: "Spatial Vision AI",
-    summary:
-      "Assistive perception pipeline combining object segmentation, face recognition, and temporal vector memory queried with LlamaIndex RAG.",
     image: "/projects/auravision_preview.png",
     stack: ["FastAPI", "YOLOE-26N-seg", "LlamaIndex", "ChromaDB"],
-    metrics: [
-      { k: "Awareness", v: "98.4% accuracy" },
-      { k: "RAG Recall", v: "< 150 ms" },
-      { k: "Memory", v: "Temporal ChromaDB" },
-    ],
-    note: "Interactive spatial memory sandbox demonstrating scene parsing and natural-language recall.",
     renderSim: () => <AuraVisionSimulator />,
   },
 ];
 
 export default function Hero() {
   const { t } = useLanguage();
-  const [activeId, setActiveId] = useState<string>(DESK_SYSTEMS[0].id);
+  const [activeId, setActiveId] = useState<DeskId>("hdfs");
   const [liveMode, setLiveMode] = useState<boolean>(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -164,13 +110,16 @@ export default function Hero() {
   const deskScale = useTransform(scrollYProgress, [0, 1], [1, 0.965]);
   const deskRotateX = useTransform(scrollYProgress, [0, 1], [0, 5]);
 
-  const active =
-    DESK_SYSTEMS.find((s) => s.id === activeId) || DESK_SYSTEMS[0];
+  const systems = useMemo(
+    () =>
+      DESK_BASES.map((base) => ({
+        ...base,
+        ...t.ui.desk.systems[base.id],
+      })),
+    [t.ui.desk.systems]
+  );
 
-  const handleSelectTab = (id: string) => {
-    setActiveId(id);
-    // Keep live mode active if the user already opened the engine so tab switching feels fluid
-  };
+  const active = systems.find((s) => s.id === activeId) || systems[0];
 
   return (
     <section
@@ -180,7 +129,7 @@ export default function Hero() {
       style={{ perspective: "1200px" }}
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
-        {/* Top Row: Calm Human Identity (No giant hype headline, no floating badges) */}
+        {/* Top Row: Calm Human Identity */}
         <motion.div
           style={{ y: introY, opacity: introOpacity }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end pb-12 border-b border-border"
@@ -205,20 +154,20 @@ export default function Hero() {
                   </span>
                 </div>
                 <div className="text-xs sm:text-[13px] text-muted mt-0.5">
-                  Data &amp; Software Engineer · ICT @ Rangsit University ·{" "}
+                  {t.ui.hero.roleMeta} ·{" "}
                   <span className="text-secondary font-medium">
-                    Software Intern @ HTZKKL
+                    {t.ui.hero.internMeta}
                   </span>
                 </div>
               </div>
             </div>
 
             <h1 className="font-display font-bold tracking-[-0.032em] leading-[1.06] text-[clamp(2rem,4vw,3.35rem)] text-foreground max-w-3xl">
-              Building{" "}
+              {t.ui.hero.headlineStart}{" "}
               <span className="font-serif-editorial italic font-normal text-accent">
-                reliable data systems,
+                {t.ui.hero.headlineHighlight}
               </span>{" "}
-              relational databases, and software you can inspect live.
+              {t.ui.hero.headlineEnd}
             </h1>
 
             <p className="text-muted text-[15px] sm:text-base leading-[1.68] max-w-2xl">
@@ -232,14 +181,14 @@ export default function Hero() {
                 href="#projects"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary text-primary-fg text-xs sm:text-[13px] font-semibold hover:opacity-90 transition-opacity"
               >
-                <span>All 7 Projects</span>
+                <span>{t.ui.hero.allProjectsBtn}</span>
                 <ArrowDown size={14} />
               </a>
               <Link
                 href="/internship"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-border-strong bg-surface hover:bg-surface-elevated text-xs sm:text-[13px] font-semibold text-foreground transition-colors"
               >
-                <span>Co-op Logbook</span>
+                <span>{t.ui.hero.coopLogbookBtn}</span>
                 <ArrowUpRight size={14} className="text-muted" />
               </Link>
             </div>
@@ -270,14 +219,12 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
             <div className="flex items-baseline gap-3">
               <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.1em] text-accent">
-                Interactive Desk
+                {t.ui.desk.tag}
               </span>
-              <span className="text-xs text-muted">
-                Five working simulators running directly in your browser.
-              </span>
+              <span className="text-xs text-muted">{t.ui.desk.subtitle}</span>
             </div>
             <span className="font-mono-tech text-[11px] text-subtle">
-              Pick a system · run it inline or fullscreen
+              {t.ui.desk.hint}
             </span>
           </div>
 
@@ -285,13 +232,13 @@ export default function Hero() {
             {/* Desk Tab Bar */}
             <div className="flex items-center justify-between border-b border-border bg-background-alt/60 overflow-x-auto custom-scrollbar">
               <div className="flex items-stretch shrink-0">
-                {DESK_SYSTEMS.map((sys) => {
+                {systems.map((sys) => {
                   const isActive = sys.id === active.id;
                   return (
                     <button
                       key={sys.id}
                       type="button"
-                      onClick={() => handleSelectTab(sys.id)}
+                      onClick={() => setActiveId(sys.id)}
                       className={`relative px-4 py-3 text-left flex items-center gap-2 border-r border-border text-xs transition-colors cursor-pointer shrink-0 ${
                         isActive
                           ? "bg-surface text-foreground font-semibold"
@@ -326,7 +273,7 @@ export default function Hero() {
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-medium text-muted hover:text-foreground hover:bg-surface transition-colors cursor-pointer"
                   >
                     <RotateCcw size={12} />
-                    <span>Blueprint</span>
+                    <span>{t.ui.desk.blueprintBtn}</span>
                   </button>
                 )}
                 <Link
@@ -334,7 +281,7 @@ export default function Hero() {
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-medium text-muted hover:text-foreground hover:bg-surface transition-colors"
                 >
                   <Maximize2 size={12} />
-                  <span>Fullscreen</span>
+                  <span>{t.ui.desk.fullscreenBtn}</span>
                 </Link>
               </div>
             </div>
@@ -354,7 +301,7 @@ export default function Hero() {
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="w-2 h-2 rounded-full bg-secondary shrink-0" />
                       <span className="font-mono-tech text-[11px] text-foreground truncate">
-                        Running {active.label} — {active.note}
+                        {t.ui.desk.runningPrefix} {active.label} — {active.note}
                       </span>
                     </div>
                     <div className="flex items-center gap-3 shrink-0 ml-3 md:hidden">
@@ -363,13 +310,13 @@ export default function Hero() {
                         onClick={() => setLiveMode(false)}
                         className="text-[11px] font-medium text-muted hover:text-foreground cursor-pointer"
                       >
-                        Blueprint
+                        {t.ui.desk.blueprintBtn}
                       </button>
                       <Link
                         href={`/projects/${active.id}/demo`}
                         className="text-[11px] font-medium text-accent"
                       >
-                        Fullscreen ↗
+                        {t.ui.desk.fullscreenBtn} ↗
                       </Link>
                     </div>
                   </div>
@@ -391,7 +338,7 @@ export default function Hero() {
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono-tech text-[11px] text-accent font-medium">
-                          SPEC {active.code} · {active.domain}
+                          {t.ui.desk.specPrefix} {active.code} · {active.domain}
                         </span>
                       </div>
 
@@ -403,7 +350,6 @@ export default function Hero() {
                         {active.summary}
                       </p>
 
-                      {/* Clean Ruled Key Metrics */}
                       <dl className="pt-2 divide-y divide-border border-y border-border text-xs">
                         {active.metrics.map((m) => (
                           <div
@@ -442,13 +388,13 @@ export default function Hero() {
                           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-accent text-white text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                         >
                           <Play size={13} fill="currentColor" />
-                          <span>Run Live Inside Desk</span>
+                          <span>{t.ui.desk.runInlineBtn}</span>
                         </button>
                         <Link
                           href={`/projects/${active.id}`}
                           className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md border border-border hover:border-border-strong text-xs font-semibold text-foreground transition-colors"
                         >
-                          <span>Case Study</span>
+                          <span>{t.ui.desk.caseStudyBtn}</span>
                           <ArrowUpRight size={13} className="text-muted" />
                         </Link>
                       </div>
@@ -473,13 +419,15 @@ export default function Hero() {
                       <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/15 transition-colors flex items-center justify-center">
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-fg text-xs font-semibold opacity-95 group-hover:scale-105 transition-transform shadow-sm">
                           <Play size={12} fill="currentColor" />
-                          <span>Launch {active.label}</span>
+                          <span>
+                            {t.ui.desk.launchPrefix} {active.label}
+                          </span>
                         </span>
                       </div>
                     </button>
 
                     <div className="flex items-center justify-between text-[11px] font-mono-tech text-subtle">
-                      <span>Preview · click frame to launch live simulator</span>
+                      <span>{t.ui.desk.previewHint}</span>
                       <Link
                         href={`/projects/${active.id}/demo`}
                         className="text-accent hover:underline"

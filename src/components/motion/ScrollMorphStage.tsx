@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Database, Cpu, Layers } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 /**
  * ScrollMorphStage
@@ -16,6 +17,8 @@ import { PERSONAL } from "@/lib/constants";
  * Includes tuned Desktop (md+) and Mobile (<md) morph tracks so it works everywhere.
  */
 export default function ScrollMorphStage() {
+  const { t } = useLanguage();
+  const m = t.ui.morph1;
   const trackRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -80,27 +83,27 @@ export default function ScrollMorphStage() {
       >
         {/* Top Stage Indicator */}
         <div className="relative h-6 w-full max-w-[1216px] mb-5 flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-subtle">
-          <div className="relative h-5 w-64 sm:w-72">
+          <div className="relative h-5 w-64 sm:w-80">
             <motion.span
               style={{ opacity: eyebrow1 }}
               className="absolute inset-0 text-accent"
             >
-              01 / The Engineer
+              {m.step1}
             </motion.span>
             <motion.span
               style={{ opacity: eyebrow2 }}
               className="absolute inset-0 text-secondary"
             >
-              02 / Becomes System Blueprint
+              {m.step2}
             </motion.span>
             <motion.span
               style={{ opacity: eyebrow3 }}
               className="absolute inset-0 text-accent"
             >
-              03 / Opens Case-Study Ledger
+              {m.step3}
             </motion.span>
           </div>
-          <span className="hidden sm:inline">Scroll to morph</span>
+          <span className="hidden sm:inline">{m.scrollHint}</span>
         </div>
 
         {/* ── DESKTOP (md+) CONTINUOUS MORPHING CARD ── */}
@@ -145,7 +148,7 @@ export default function ScrollMorphStage() {
               {PERSONAL.name}
             </div>
             <div className="font-mono-tech text-[11px] text-muted mt-1">
-              {PERSONAL.nickname} · Data &amp; Software Engineer · Bangkok
+              {PERSONAL.nickname} · {m.roleCaption}
             </div>
           </motion.div>
 
@@ -155,17 +158,15 @@ export default function ScrollMorphStage() {
           >
             <div className="space-y-3">
               <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-secondary">
-                From Person → Architecture
+                {m.eyebrow2}
               </div>
               <h3 className="font-display text-3xl font-bold tracking-[-0.03em] text-foreground leading-tight">
-                One engineer,{" "}
+                {m.headlineStart}{" "}
                 <span className="font-serif-editorial italic font-normal text-accent">
-                  end-to-end systems.
+                  {m.headlineHighlight}
                 </span>
               </h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Designing multi-tenant async databases, distributed pipelines, and live interactive simulations you can inspect directly in the browser.
-              </p>
+              <p className="text-sm text-muted leading-relaxed">{m.desc2}</p>
             </div>
 
             <div className="grid grid-cols-3 gap-4 pt-5 border-t border-border">
@@ -205,10 +206,10 @@ export default function ScrollMorphStage() {
           >
             <div className="space-y-1.5 min-w-0">
               <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-accent">
-                Archive Ready · 01 — 07 Systems
+                {m.eyebrow3}
               </div>
               <div className="font-display text-2xl lg:text-3xl font-bold tracking-[-0.03em] text-foreground truncate">
-                Explore the Case-Study Ledger below
+                {m.title3}
               </div>
             </div>
 
@@ -217,14 +218,14 @@ export default function ScrollMorphStage() {
                 href="/internship"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-border-strong bg-background hover:bg-background-alt text-xs font-semibold text-foreground transition-colors"
               >
-                <span>Co-op Journal</span>
+                <span>{m.coopBtn}</span>
                 <ArrowUpRight size={13} />
               </Link>
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-accent text-white text-xs font-semibold hover:opacity-90 transition-opacity"
               >
-                <span>View Index</span>
+                <span>{m.indexBtn}</span>
                 <ArrowDown size={13} />
               </a>
             </div>
@@ -273,7 +274,7 @@ export default function ScrollMorphStage() {
               {PERSONAL.name}
             </div>
             <div className="font-mono-tech text-[11px] text-muted mt-1">
-              {PERSONAL.nickname} · Data &amp; Software Engineer
+              {PERSONAL.nickname} · {m.roleCaptionShort}
             </div>
           </motion.div>
 
@@ -284,12 +285,12 @@ export default function ScrollMorphStage() {
           >
             <div className="space-y-1.5">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-secondary">
-                Person → Architecture
+                {m.eyebrow2Short}
               </div>
               <h3 className="font-display text-xl font-bold tracking-[-0.025em] text-foreground leading-tight">
-                One engineer,{" "}
+                {m.headlineStart}{" "}
                 <span className="font-serif-editorial italic font-normal text-accent">
-                  end-to-end systems.
+                  {m.headlineHighlight}
                 </span>
               </h3>
             </div>
@@ -332,10 +333,10 @@ export default function ScrollMorphStage() {
           >
             <div className="space-y-1">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-accent">
-                Archive Ready · 01 — 07
+                {m.eyebrow3Short}
               </div>
               <div className="font-display text-xl font-bold tracking-[-0.025em] text-foreground leading-snug">
-                Explore the Case-Study Ledger
+                {m.title3Short}
               </div>
             </div>
 
@@ -344,14 +345,14 @@ export default function ScrollMorphStage() {
                 href="/internship"
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-border-strong bg-background text-xs font-semibold text-foreground"
               >
-                <span>Co-op</span>
+                <span>{m.coopBtnShort}</span>
                 <ArrowUpRight size={12} />
               </Link>
               <a
                 href="#projects"
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-accent text-white text-xs font-semibold"
               >
-                <span>View Index</span>
+                <span>{m.indexBtn}</span>
                 <ArrowDown size={12} />
               </a>
             </div>
@@ -361,7 +362,7 @@ export default function ScrollMorphStage() {
         {/* Bottom subtle scroll hint */}
         <div className="mt-6 flex items-center gap-2 font-mono-tech text-[10px] sm:text-[11px] text-subtle text-center">
           <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-          <span>Portrait → blueprint → index header</span>
+          <span>{m.bottomHint}</span>
         </div>
       </div>
     </section>

@@ -13,6 +13,7 @@ export default function ProjectDetailsPage() {
   const params = useParams();
   const router = useRouter();
   const { t } = useLanguage();
+  const cs = t.ui.caseStudy;
   const id = params?.id as string;
 
   const rawProject = projects.find((p) => p.id === id);
@@ -20,9 +21,9 @@ export default function ProjectDetailsPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
         <div className="text-center space-y-3">
-          <h1 className="font-display text-2xl font-bold">Project not found</h1>
+          <h1 className="font-display text-2xl font-bold">{cs.notFound}</h1>
           <Link href="/" className="text-sm text-accent hover:underline">
-            Return to Home
+            {cs.returnHome}
           </Link>
         </div>
       </div>
@@ -30,6 +31,8 @@ export default function ProjectDetailsPage() {
   }
 
   const projectIdx = projects.findIndex((p) => p.id === id);
+  const specId = rawProject.id as keyof typeof t.ui.projectSpecs;
+  const localizedSpec = t.ui.projectSpecs[specId];
   const meta = VORTEX_META[rawProject.id] || {
     shortTitle: rawProject.title,
     accent: "#2563EB",
@@ -46,6 +49,8 @@ export default function ProjectDetailsPage() {
     indexStr: String(projectIdx + 1).padStart(2, "0"),
     title: t.projects.items[projectIdx]?.title || rawProject.title,
     desc: t.projects.items[projectIdx]?.desc || rawProject.desc,
+    metrics: localizedSpec?.metrics || rawProject.metrics,
+    architecture: localizedSpec?.architecture || rawProject.architecture,
     techDeepDive: t.projects.items[projectIdx]?.techDeepDive,
     roadmap: t.projects.items[projectIdx]?.roadmap,
   };
@@ -70,11 +75,12 @@ export default function ProjectDetailsPage() {
               size={14}
               className="group-hover:-translate-x-0.5 transition-transform"
             />
-            <span>Back to Case-Study Ledger</span>
+            <span>{cs.backToLedger}</span>
           </button>
 
           <span className="font-mono-tech text-xs text-subtle tabular-nums">
-            NO. <strong className="text-foreground">{project.indexStr}</strong> /{" "}
+            {t.ui.ledger.colNo}{" "}
+            <strong className="text-foreground">{project.indexStr}</strong> /{" "}
             {String(projects.length).padStart(2, "0")} · {meta.year}
           </span>
         </div>
@@ -110,7 +116,7 @@ export default function ProjectDetailsPage() {
               >
                 <Play size={12} fill="currentColor" />
                 <span>
-                  {isInternalLive ? "Open Co-op Logbook" : "Launch Live Sandbox"}
+                  {isInternalLive ? cs.openCoop : cs.launchSandbox}
                 </span>
                 <ArrowUpRight size={14} />
               </Link>
@@ -123,7 +129,7 @@ export default function ProjectDetailsPage() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border-strong bg-surface hover:bg-background-alt text-xs sm:text-[13px] font-semibold text-foreground transition-colors"
               >
                 <Code size={14} />
-                <span>Source Code</span>
+                <span>{cs.sourceCode}</span>
                 <ArrowUpRight size={13} className="text-muted" />
               </a>
             )}
@@ -164,7 +170,7 @@ export default function ProjectDetailsPage() {
         {project.architecture && (
           <div className="mb-14 space-y-5">
             <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-accent">
-              Architecture
+              {cs.architecture}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {project.architecture.map((arch, idx) => (

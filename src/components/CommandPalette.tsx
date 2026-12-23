@@ -37,7 +37,8 @@ export function CommandPalette() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const router = useRouter();
   const { theme, setTheme } = useTheme();
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
+  const c = t.ui.cmd;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -63,7 +64,7 @@ export function CommandPalette() {
       {
         id: "nav-home",
         group: "Navigation",
-        label: "Home",
+        label: c.home,
         meta: "/",
         icon: <Home size={14} />,
         run: () => router.push("/"),
@@ -71,15 +72,15 @@ export function CommandPalette() {
       {
         id: "nav-internship",
         group: "Navigation",
-        label: "Internship Co-op Journal (RSU ICTCE04)",
+        label: c.coop,
         meta: "/internship",
         icon: <Briefcase size={14} />,
         run: () => router.push("/internship"),
       },
-      ...projects.map((p) => ({
+      ...projects.map((p, idx) => ({
         id: `proj-${p.id}`,
         group: "Projects" as const,
-        label: p.title,
+        label: t.projects.items[idx]?.title || p.title,
         meta: p.metric,
         icon: <FolderKanban size={14} />,
         run: () => router.push(`/projects/${p.id}`),
@@ -87,7 +88,7 @@ export function CommandPalette() {
       {
         id: "act-email",
         group: "Actions",
-        label: copied ? "Email Copied" : `Copy Email (${PERSONAL.email})`,
+        label: copied ? c.emailCopied : `${c.copyEmail} (${PERSONAL.email})`,
         meta: "Clipboard",
         icon: copied ? <Check size={14} /> : <Copy size={14} />,
         run: () => {
@@ -99,7 +100,7 @@ export function CommandPalette() {
       {
         id: "act-theme",
         group: "Actions",
-        label: theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode",
+        label: theme === "dark" ? c.lightMode : c.darkMode,
         meta: "Appearance",
         icon: theme === "dark" ? <Sun size={14} /> : <Moon size={14} />,
         run: () => setTheme(theme === "dark" ? "light" : "dark"),
@@ -107,7 +108,7 @@ export function CommandPalette() {
       {
         id: "act-lang",
         group: "Actions",
-        label: language === "en" ? "Switch Language to Thai (TH)" : "Switch Language to English (EN)",
+        label: language === "en" ? c.switchToTh : c.switchToEn,
         meta: "Locale",
         icon: <Languages size={14} />,
         run: () => setLanguage(language === "en" ? "th" : "en"),
@@ -115,13 +116,13 @@ export function CommandPalette() {
       {
         id: "act-sim-auravision",
         group: "Actions",
-        label: "Launch AuraVision Live Sandbox",
+        label: c.launchAura,
         meta: "Simulator",
         icon: <Terminal size={14} />,
         run: () => router.push("/projects/auravision/demo"),
       },
     ],
-    [router, theme, setTheme, language, setLanguage, copied]
+    [router, theme, setTheme, language, setLanguage, copied, c, t.projects.items]
   );
 
   const filtered = useMemo(() => {
@@ -184,7 +185,7 @@ export function CommandPalette() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Jump to project, section, or action..."
+                placeholder={c.placeholder}
                 className="w-full bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none"
               />
               <kbd className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded border border-border text-muted">
@@ -196,7 +197,7 @@ export function CommandPalette() {
             <div className="max-h-[340px] overflow-y-auto custom-scrollbar p-2">
               {filtered.length === 0 ? (
                 <div className="py-10 text-center text-xs text-muted">
-                  No matching commands.
+                  {c.noMatch}
                 </div>
               ) : (
                 filtered.map((item, idx) => {
@@ -244,8 +245,8 @@ export function CommandPalette() {
 
             {/* Footer hint */}
             <div className="px-4 py-2.5 border-t border-border bg-surface-elevated/50 flex items-center justify-between font-mono-tech text-[10px] text-muted">
-              <span>↑↓ Navigate · ↵ Select</span>
-              <span>⌘K Command Menu</span>
+              <span>{c.navHint}</span>
+              <span>{c.menuHint}</span>
             </div>
           </motion.div>
         </motion.div>

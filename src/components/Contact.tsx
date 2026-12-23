@@ -8,6 +8,7 @@ import { SOCIAL_LINKS_FULL, PERSONAL } from "@/lib/constants";
 
 export default function Contact() {
   const { t } = useLanguage();
+  const f = t.ui.footer;
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -29,7 +30,7 @@ export default function Contact() {
             </div>
 
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-white">
-              Open to data &amp; software engineering roles.
+              {f.heading}
             </h2>
 
             <p className="text-white/65 text-sm sm:text-base leading-[1.7] max-w-xl">
@@ -58,7 +59,7 @@ export default function Contact() {
               {copied ? (
                 <span className="inline-flex items-center gap-1 text-[#60A5FA] shrink-0">
                   <Check size={13} />
-                  Copied
+                  {f.copied}
                 </span>
               ) : (
                 <Copy size={13} className="text-white/55 shrink-0" />
@@ -74,33 +75,33 @@ export default function Contact() {
               {PERSONAL.name}
             </div>
             <p className="text-white/55 leading-relaxed max-w-[220px]">
-              Data engineering, relational databases, and interactive software — Bangkok, Thailand.
+              {f.tagline}
             </p>
           </div>
 
           <div className="space-y-2.5">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-white/45">
-              Index
+              {f.colIndex}
             </div>
             <ul className="space-y-2 text-white/75">
               <li>
                 <a href="#desk" className="hover:text-white transition-colors">
-                  Interactive Desk
+                  {f.linkDesk}
                 </a>
               </li>
               <li>
                 <a href="#projects" className="hover:text-white transition-colors">
-                  Case-Study Ledger
+                  {f.linkLedger}
                 </a>
               </li>
               <li>
                 <a href="#about" className="hover:text-white transition-colors">
-                  Engineering Notes
+                  {f.linkNotes}
                 </a>
               </li>
               <li>
                 <a href="#skills" className="hover:text-white transition-colors">
-                  Stack &amp; Proof
+                  {f.linkStack}
                 </a>
               </li>
             </ul>
@@ -108,27 +109,27 @@ export default function Contact() {
 
           <div className="space-y-2.5">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-white/45">
-              Direct Links
+              {f.colDirect}
             </div>
             <ul className="space-y-2 text-white/75">
               <li>
                 <Link href="/internship" className="hover:text-white transition-colors">
-                  RSU Co-op Journal
+                  {f.linkCoop}
                 </Link>
               </li>
               <li>
                 <Link href="/projects/intranet" className="hover:text-white transition-colors">
-                  School Intranet ERP
+                  {f.linkIntranet}
                 </Link>
               </li>
               <li>
                 <Link href="/projects/hdfs/demo" className="hover:text-white transition-colors">
-                  HDFS Simulator
+                  {f.linkHdfs}
                 </Link>
               </li>
               <li>
                 <Link href="/projects/auravision/demo" className="hover:text-white transition-colors">
-                  AuraVision Sandbox
+                  {f.linkAura}
                 </Link>
               </li>
             </ul>
@@ -136,7 +137,7 @@ export default function Contact() {
 
           <div className="space-y-2.5">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-white/45">
-              Elsewhere
+              {f.colElsewhere}
             </div>
             <ul className="space-y-2 text-white/75">
               {SOCIAL_LINKS_FULL.map((item) => (

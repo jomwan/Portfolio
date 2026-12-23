@@ -85,7 +85,7 @@ export default function InternshipPage() {
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full frosted-pill text-xs font-semibold text-foreground hover:bg-surface-elevated transition-colors cursor-pointer"
           >
             <Info size={13} className="text-[#1C9B52]" />
-            <span>RSU ICTCE04 Accredited</span>
+            <span>{t.ui.coopExtra.accreditedBtn}</span>
           </button>
         </div>
 
@@ -127,7 +127,7 @@ export default function InternshipPage() {
 
             <div className="font-bold text-foreground">
               {t.internship.metrics.accumulatedHours} /{" "}
-              {t.internship.metrics.targetHours} hrs (
+              {t.internship.metrics.targetHours} {t.ui.coopExtra.hrsUnit} (
               <span className="text-[#1C9B52]">
                 {t.internship.metrics.progressPercent}
               </span>
@@ -153,7 +153,9 @@ export default function InternshipPage() {
                 <NumberTicker
                   value={Number(t.internship.metrics.accumulatedHours) || 240}
                 />{" "}
-                <span className="text-xs font-normal text-muted">hrs</span>
+                <span className="text-xs font-normal text-muted">
+                  {t.ui.coopExtra.hrsUnit}
+                </span>
               </div>
             </div>
 
@@ -177,7 +179,9 @@ export default function InternshipPage() {
               </div>
               <div className="font-display text-2xl font-extrabold text-foreground tabular-nums">
                 {t.internship.metrics.targetHours}{" "}
-                <span className="text-xs font-normal text-muted">min</span>
+                <span className="text-xs font-normal text-muted">
+                  {t.ui.coopExtra.minUnit}
+                </span>
               </div>
             </div>
 
@@ -186,7 +190,10 @@ export default function InternshipPage() {
                 {t.internship.metrics.paceLabel}
               </div>
               <div className="font-display text-2xl font-extrabold text-foreground tabular-nums">
-                40 <span className="text-xs font-normal text-muted">h/wk</span>
+                40{" "}
+                <span className="text-xs font-normal text-muted">
+                  {t.ui.coopExtra.paceUnit}
+                </span>
               </div>
             </div>
           </div>
@@ -455,7 +462,7 @@ export default function InternshipPage() {
                                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary text-primary-fg font-semibold"
                               >
                                 <FileText size={12} />
-                                <span>Download ICTCE04 PDF</span>
+                                <span>{t.ui.coopExtra.downloadPdf}</span>
                                 <ArrowUpRight size={12} />
                               </a>
                             )}
@@ -491,7 +498,7 @@ export default function InternshipPage() {
             >
               <div>
                 <div className="text-xs font-bold text-[#1C9B52] mb-1">
-                  Form ICTCE04 Guidelines
+                  {t.ui.coopExtra.guidelinesTag}
                 </div>
                 <h3 className="font-display text-xl font-extrabold text-foreground">
                   {t.internship.accreditationModalTitle}
@@ -504,24 +511,34 @@ export default function InternshipPage() {
 
               <div className="p-4 rounded-2xl bg-background border border-border space-y-1.5 text-xs text-muted">
                 <div>
-                  <strong className="text-foreground">Student:</strong> Sai Swam
-                  Wan Hline (Jom)
+                  <strong className="text-foreground">
+                    {t.ui.coopExtra.studentLabel}
+                  </strong>{" "}
+                  Sai Swam Wan Hline (Jom)
                 </div>
                 <div>
-                  <strong className="text-foreground">Program:</strong> B.Sc. in
-                  ICT
+                  <strong className="text-foreground">
+                    {t.ui.coopExtra.programLabel}
+                  </strong>{" "}
+                  {t.ui.coopExtra.programValue}
                 </div>
                 <div>
-                  <strong className="text-foreground">Employer:</strong> HTZKKL
-                  TECHNOLOGIES CO., LTD.
+                  <strong className="text-foreground">
+                    {t.ui.coopExtra.employerLabel}
+                  </strong>{" "}
+                  {t.internship.company}
                 </div>
                 <div>
-                  <strong className="text-foreground">Requirement:</strong> 16
-                  Weeks / 560 Hours
+                  <strong className="text-foreground">
+                    {t.ui.coopExtra.requirementLabel}
+                  </strong>{" "}
+                  {t.ui.coopExtra.requirementValue}
                 </div>
                 <div>
-                  <strong className="text-foreground">Logged:</strong> 6 Weeks
-                  (240 / 560 Hours)
+                  <strong className="text-foreground">
+                    {t.ui.coopExtra.loggedLabel}
+                  </strong>{" "}
+                  {t.ui.coopExtra.loggedValue}
                 </div>
               </div>
 

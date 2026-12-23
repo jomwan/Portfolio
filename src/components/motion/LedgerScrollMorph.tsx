@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 const FEATURED_CARDS = [
   {
@@ -43,7 +44,14 @@ const FEATURED_CARDS = [
  *   Mobile (<md):  Fanned 3D Deck -> Un-stacks cleanly into 3 Horizontal Ledger Rows
  */
 export default function LedgerScrollMorph() {
+  const { t } = useLanguage();
+  const m = t.ui.morph2;
   const trackRef = useRef<HTMLDivElement>(null);
+  const localizedCards = FEATURED_CARDS.map((card, i) => ({
+    ...card,
+    title: m.cards[i]?.title || card.title,
+    metric: m.cards[i]?.metric || card.metric,
+  }));
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -135,29 +143,27 @@ export default function LedgerScrollMorph() {
               style={{ opacity: phase1 }}
               className="absolute inset-0 text-accent"
             >
-              01 / Featured Archive Deck
+              {m.phase1}
             </motion.span>
             <motion.span
               style={{ opacity: phase2 }}
               className="absolute inset-0 text-secondary"
             >
-              02 / Unfolds Into Showcase
+              {m.phase2}
             </motion.span>
             <motion.span
               style={{ opacity: phase3 }}
               className="absolute inset-0 text-accent"
             >
-              03 / Collapses Into Ledger Rows
+              {m.phase3}
             </motion.span>
           </div>
-          <span className="hidden sm:inline text-subtle">
-            3-Card Fan → Strip → Index
-          </span>
+          <span className="hidden sm:inline text-subtle">{m.modeLabel}</span>
         </div>
 
         {/* ── DESKTOP (md+) CENTER STAGE ── */}
         <div className="hidden md:flex relative w-full max-w-[960px] h-[360px] items-center justify-center">
-          {FEATURED_CARDS.map((card, idx) => {
+          {localizedCards.map((card, idx) => {
             const tr = cardTransforms[idx];
             return (
               <motion.div
@@ -236,7 +242,7 @@ export default function LedgerScrollMorph() {
                     </div>
 
                     <div className="flex items-center gap-1.5 font-mono-tech text-xs text-accent shrink-0">
-                      <span>Open</span>
+                      <span>{m.openBtn}</span>
                       <ArrowUpRight size={14} />
                     </div>
                   </motion.div>
@@ -248,7 +254,7 @@ export default function LedgerScrollMorph() {
 
         {/* ── MOBILE (<md) FAN → STACKED ROWS ── */}
         <div className="md:hidden relative w-full max-w-[380px] h-[300px] flex items-center justify-center">
-          {FEATURED_CARDS.map((card, idx) => {
+          {localizedCards.map((card, idx) => {
             const tr = mobileTransforms[idx];
             return (
               <motion.div
@@ -323,7 +329,7 @@ export default function LedgerScrollMorph() {
         {/* Bottom hint */}
         <div className="mt-8 sm:mt-10 flex items-center gap-2 font-mono-tech text-[10px] sm:text-[11px] text-subtle text-center">
           <span className="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
-          <span>Full interactive 01 — 07 ledger sits right below</span>
+          <span>{m.bottomHint}</span>
         </div>
       </div>
     </section>
