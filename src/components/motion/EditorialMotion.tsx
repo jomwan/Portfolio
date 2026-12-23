@@ -437,7 +437,7 @@ export function SectionScrollDeck({
   const dimOpacity = useTransform(
     smooth,
     [0, 0.18, 0.8, 1],
-    isFirst ? [0, 0, 0, 0.18] : isLast ? [0.14, 0, 0, 0] : [0.14, 0, 0, 0.18]
+    isFirst ? [0, 0, 0, 0.06] : isLast ? [0.05, 0, 0, 0] : [0.05, 0, 0, 0.06]
   );
 
   return (

@@ -113,7 +113,7 @@ export default function ScrollMorphStage() {
             rotateY: cardRotateY,
             maxWidth: "100%",
           }}
-          className="hidden md:flex relative bg-surface border border-border-strong overflow-hidden will-change-transform shadow-[0_24px_70px_-28px_rgba(20,23,26,0.22)] dark:shadow-[0_24px_70px_-28px_rgba(0,0,0,0.75)] flex-row"
+          className="hidden md:flex relative bg-surface backdrop-blur-[5px] border border-border-strong overflow-hidden will-change-transform shadow-[0_24px_70px_-28px_rgba(20,23,26,0.22)] dark:shadow-[0_24px_70px_-28px_rgba(0,0,0,0.75)] flex-row"
         >
           <motion.div
             style={{ scaleX: barScaleX }}
@@ -139,7 +139,7 @@ export default function ScrollMorphStage() {
 
           <motion.div
             style={{ opacity: stage1Opacity, y: stage1Y }}
-            className="pointer-events-none absolute bottom-0 left-0 right-0 h-[24%] px-5 bg-surface flex flex-col justify-center"
+            className="pointer-events-none absolute bottom-0 left-0 right-0 h-[24%] px-5 bg-transparent flex flex-col justify-center"
           >
             <div className="font-display font-bold text-lg text-foreground leading-tight">
               {PERSONAL.name}
@@ -151,7 +151,7 @@ export default function ScrollMorphStage() {
 
           <motion.div
             style={{ opacity: stage2Opacity, x: stage2X }}
-            className="absolute inset-y-0 right-0 w-[62%] p-8 flex flex-col justify-between bg-surface"
+            className="absolute inset-y-0 right-0 w-[62%] p-8 flex flex-col justify-between bg-transparent"
           >
             <div className="space-y-3">
               <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-secondary">
@@ -201,7 +201,7 @@ export default function ScrollMorphStage() {
 
           <motion.div
             style={{ opacity: stage3Opacity, y: stage3Y }}
-            className="absolute inset-y-0 right-0 w-[88%] px-8 lg:px-10 flex items-center justify-between gap-6 bg-surface"
+            className="absolute inset-y-0 right-0 w-[88%] px-8 lg:px-10 flex items-center justify-between gap-6 bg-transparent"
           >
             <div className="space-y-1.5 min-w-0">
               <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-accent">
@@ -239,7 +239,7 @@ export default function ScrollMorphStage() {
             rotateX: mCardRotateX,
             borderRadius: mCardRadius,
           }}
-          className="md:hidden relative w-full max-w-[380px] bg-surface border border-border-strong overflow-hidden will-change-transform shadow-[0_20px_50px_-24px_rgba(20,23,26,0.22)] dark:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.75)]"
+          className="md:hidden relative w-full max-w-[380px] bg-surface backdrop-blur-[5px] border border-border-strong overflow-hidden will-change-transform shadow-[0_20px_50px_-24px_rgba(20,23,26,0.22)] dark:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.75)]"
         >
           <motion.div
             style={{ scaleX: barScaleX }}
@@ -267,7 +267,7 @@ export default function ScrollMorphStage() {
           {/* Mobile Stage 1: Identity */}
           <motion.div
             style={{ opacity: stage1Opacity, y: stage1Y }}
-            className="pointer-events-none absolute bottom-0 left-0 right-0 h-[28%] px-5 bg-surface flex flex-col justify-center"
+            className="pointer-events-none absolute bottom-0 left-0 right-0 h-[28%] px-5 bg-transparent flex flex-col justify-center"
           >
             <div className="font-display font-bold text-lg text-foreground leading-tight">
               {PERSONAL.name}
@@ -280,7 +280,7 @@ export default function ScrollMorphStage() {
           {/* Mobile Stage 2: Blueprint Spec */}
           <motion.div
             style={{ opacity: stage2Opacity, y: mStage2Y }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[72%] p-5 flex flex-col justify-between bg-surface"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[72%] p-5 flex flex-col justify-between bg-transparent"
           >
             <div className="space-y-1.5">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-secondary">
@@ -328,7 +328,7 @@ export default function ScrollMorphStage() {
           {/* Mobile Stage 3: Ledger Banner */}
           <motion.div
             style={{ opacity: stage3Opacity, y: stage3Y }}
-            className="absolute inset-0 p-5 flex flex-col justify-center gap-4 bg-surface"
+            className="absolute inset-0 p-5 flex flex-col justify-center gap-4 bg-transparent"
           >
             <div className="space-y-1">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-accent">

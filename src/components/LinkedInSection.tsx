@@ -19,7 +19,7 @@ export default function LinkedInSection() {
   return (
     <section
       id="activity"
-      className="relative py-20 sm:py-28 bg-background/72 backdrop-blur-[2px] border-b border-border overflow-x-clip"
+      className="relative py-20 sm:py-28 bg-background/30 border-b border-border overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-border mb-10">
@@ -39,7 +39,7 @@ export default function LinkedInSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Clean Profile Summary */}
           <ScrollCardReveal index={0} className="lg:col-span-5">
-            <SpotlightSurface className="bg-surface border border-border rounded-lg p-6 space-y-5">
+            <SpotlightSurface className="bg-surface backdrop-blur-[5px] border border-border rounded-lg p-6 space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="relative w-12 h-12 rounded-md overflow-hidden border border-border shrink-0">
@@ -122,7 +122,7 @@ export default function LinkedInSection() {
 
           {/* Right: Embedded LinkedIn Post */}
           <ScrollCardReveal index={1} className="lg:col-span-7">
-            <SpotlightSurface className="bg-surface border border-border rounded-lg p-5">
+            <SpotlightSurface className="bg-surface backdrop-blur-[5px] border border-border rounded-lg p-5">
               <div className="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-border">
                 <span className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-subtle">
                   Recent LinkedIn Post

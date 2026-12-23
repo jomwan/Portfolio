@@ -103,7 +103,7 @@ export default function Educations() {
   return (
     <section
       id="educations"
-      className="relative py-20 sm:py-28 bg-surface/82 backdrop-blur-[3px] border-b border-border overflow-x-clip"
+      className="relative py-20 sm:py-28 bg-surface backdrop-blur-[4px] border-b border-border overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -144,7 +144,7 @@ export default function Educations() {
                     item.tagAccent ? "bg-secondary" : "bg-accent"
                   }`}
                 />
-                <SpotlightSurface className="p-5 sm:p-6 rounded-lg border border-border bg-surface/90 space-y-3 transition-transform duration-200 hover:-translate-y-0.5">
+                <SpotlightSurface className="p-5 sm:p-6 rounded-lg border border-border bg-surface backdrop-blur-[5px] space-y-3 transition-transform duration-200 hover:-translate-y-0.5">
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-tech text-[11px]">
                     <span className="font-semibold text-foreground">

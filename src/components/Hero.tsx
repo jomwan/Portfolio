@@ -281,7 +281,7 @@ export default function Hero() {
             </span>
           </div>
 
-          <div className="bg-surface/92 backdrop-blur-sm border border-border-strong rounded-lg overflow-hidden">
+          <div className="bg-surface backdrop-blur-[5px] border border-border-strong rounded-lg overflow-hidden">
             {/* Desk Tab Bar */}
             <div className="flex items-center justify-between border-b border-border bg-background-alt/60 overflow-x-auto custom-scrollbar">
               <div className="flex items-stretch shrink-0">

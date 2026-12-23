@@ -405,7 +405,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-20 sm:py-28 bg-background/72 backdrop-blur-[2px] border-b border-border overflow-x-clip"
+      className="relative py-20 sm:py-28 bg-background/30 border-b border-border overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Section Heading + Filter Tabs */}
@@ -527,7 +527,7 @@ export default function Projects() {
 
           {/* Right 5 Cols: Live Inspector Panel */}
           <div className="lg:col-span-5 lg:pt-6">
-            <SpotlightSurface className="lg:sticky lg:top-20 bg-surface border border-border rounded-lg">
+            <SpotlightSurface className="lg:sticky lg:top-20 bg-surface backdrop-blur-[5px] border border-border rounded-lg">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.id}

@@ -8,39 +8,39 @@
    ========================================================= */
 :root {
   --background: #f6f7f4;
-  --background-alt: #eceee8;
-  --surface: #ffffff;
-  --surface-elevated: #fafbf9;
+  --background-alt: rgba(232, 235, 228, 0.48);
+  --surface: rgba(255, 255, 255, 0.54);
+  --surface-elevated: rgba(255, 255, 255, 0.72);
   --foreground: #14171a;
-  --muted: #4f565f;
-  --subtle: #747c86;
-  --border: rgba(20, 23, 26, 0.11);
-  --border-strong: rgba(20, 23, 26, 0.22);
+  --muted: #464d56;
+  --subtle: #68707a;
+  --border: rgba(20, 23, 26, 0.13);
+  --border-strong: rgba(20, 23, 26, 0.24);
   --primary: #14171a;
   --primary-fg: #f6f7f4;
   --accent: #2563eb;
-  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-soft: rgba(37, 99, 235, 0.1);
   --secondary: #c26d1f;
-  --secondary-soft: rgba(194, 109, 31, 0.09);
+  --secondary-soft: rgba(194, 109, 31, 0.11);
   --grid-line: rgba(20, 23, 26, 0.045);
 }
 
 .dark {
   --background: #0f1216;
-  --background-alt: #141920;
-  --surface: #161b22;
-  --surface-elevated: #1d232c;
+  --background-alt: rgba(20, 25, 32, 0.5);
+  --surface: rgba(22, 27, 34, 0.52);
+  --surface-elevated: rgba(29, 35, 44, 0.7);
   --foreground: #eceff4;
-  --muted: #9aa3b0;
-  --subtle: #6e7784;
-  --border: rgba(236, 239, 244, 0.1);
-  --border-strong: rgba(236, 239, 244, 0.2);
+  --muted: #a6afbc;
+  --subtle: #7a8492;
+  --border: rgba(236, 239, 244, 0.13);
+  --border-strong: rgba(236, 239, 244, 0.24);
   --primary: #eceff4;
   --primary-fg: #0f1216;
   --accent: #60a5fa;
-  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-soft: rgba(96, 165, 250, 0.14);
   --secondary: #e89b4c;
-  --secondary-soft: rgba(232, 155, 76, 0.12);
+  --secondary-soft: rgba(232, 155, 76, 0.14);
   --grid-line: rgba(236, 239, 244, 0.035);
 }
 
@@ -115,21 +115,27 @@
     -webkit-text-fill-color: currentColor;
   }
 
-  /* Crisp notebook surface — flat hairline border, zero blur slop */
+  /* Translucent blueprint surface — particles remain visible underneath */
   .editorial-card {
     background-color: var(--surface);
     border: 1px solid var(--border);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
   }
 
   .frosted-pill {
     background-color: var(--surface);
     border: 1px solid var(--border);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
   }
 
   /* Backwards-compatible classes for existing simulators */
   .glass {
     background-color: var(--surface);
     border: 1px solid var(--border);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
   }
 
   .glass-hover {

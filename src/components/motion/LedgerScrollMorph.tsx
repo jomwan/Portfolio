@@ -172,7 +172,7 @@ export default function LedgerScrollMorph() {
                   zIndex: tr.zIndex,
                   maxWidth: "100%",
                 }}
-                className="absolute bg-surface border border-border-strong rounded-lg overflow-hidden shadow-[0_20px_50px_-24px_rgba(20,23,26,0.22)] dark:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.7)] flex flex-col will-change-transform"
+                className="absolute bg-surface backdrop-blur-[5px] border border-border-strong rounded-lg overflow-hidden shadow-[0_20px_50px_-24px_rgba(20,23,26,0.22)] dark:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.7)] flex flex-col will-change-transform"
               >
                 <Link
                   href={`/projects/${card.id}`}
@@ -202,7 +202,7 @@ export default function LedgerScrollMorph() {
 
                   <motion.div
                     style={{ opacity: cardTextOpacity }}
-                    className="pointer-events-none absolute bottom-0 left-0 right-0 h-[40%] p-4 bg-surface flex flex-col justify-between border-t border-border"
+                    className="pointer-events-none absolute bottom-0 left-0 right-0 h-[40%] p-4 bg-transparent flex flex-col justify-between border-t border-border"
                   >
                     <div>
                       <div className="font-display font-bold text-base text-foreground leading-snug truncate">
@@ -220,7 +220,7 @@ export default function LedgerScrollMorph() {
 
                   <motion.div
                     style={{ opacity: rowTextOpacity }}
-                    className="pointer-events-none flex-1 px-6 flex items-center justify-between gap-6 bg-surface min-w-0"
+                    className="pointer-events-none flex-1 px-6 flex items-center justify-between gap-6 bg-transparent min-w-0"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="font-display font-bold text-lg text-foreground truncate group-hover:text-accent transition-colors">
@@ -261,7 +261,7 @@ export default function LedgerScrollMorph() {
                   height: mCardHeight,
                   zIndex: tr.zIndex,
                 }}
-                className="absolute w-full bg-surface border border-border-strong rounded-lg overflow-hidden shadow-[0_16px_38px_-20px_rgba(20,23,26,0.28)] dark:shadow-[0_16px_38px_-20px_rgba(0,0,0,0.75)] will-change-transform"
+                className="absolute w-full bg-surface backdrop-blur-[5px] border border-border-strong rounded-lg overflow-hidden shadow-[0_16px_38px_-20px_rgba(20,23,26,0.28)] dark:shadow-[0_16px_38px_-20px_rgba(0,0,0,0.75)] will-change-transform"
               >
                 <Link
                   href={`/projects/${card.id}`}
@@ -289,7 +289,7 @@ export default function LedgerScrollMorph() {
                   {/* Card caption */}
                   <motion.div
                     style={{ opacity: mCardTextOp }}
-                    className="pointer-events-none absolute bottom-0 left-0 right-0 h-[38%] px-3.5 py-2.5 bg-surface border-t border-border flex flex-col justify-center"
+                    className="pointer-events-none absolute bottom-0 left-0 right-0 h-[38%] px-3.5 py-2.5 bg-transparent border-t border-border flex flex-col justify-center"
                   >
                     <div className="font-display font-bold text-sm text-foreground truncate">
                       {card.title}
@@ -302,7 +302,7 @@ export default function LedgerScrollMorph() {
                   {/* Row layout */}
                   <motion.div
                     style={{ opacity: mRowTextOp }}
-                    className="pointer-events-none flex-1 px-3.5 flex items-center justify-between gap-2 bg-surface min-w-0"
+                    className="pointer-events-none flex-1 px-3.5 flex items-center justify-between gap-2 bg-transparent min-w-0"
                   >
                     <div className="min-w-0">
                       <div className="font-display font-bold text-sm text-foreground truncate">

@@ -93,7 +93,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-20 sm:py-28 bg-background/72 backdrop-blur-[2px] border-b border-border overflow-x-clip"
+      className="relative py-20 sm:py-28 bg-background/30 border-b border-border overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-border">

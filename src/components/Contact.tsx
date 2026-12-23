@@ -19,7 +19,7 @@ export default function Contact() {
   return (
     <footer
       id="contact"
-      className="relative bg-[#14171A] text-[#F1F3F5] pt-20 sm:pt-24 pb-12 overflow-x-clip"
+      className="relative bg-[#14171A]/82 backdrop-blur-md text-[#F1F3F5] pt-20 sm:pt-24 pb-12 overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-14 border-b border-white/12">

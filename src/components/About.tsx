@@ -14,7 +14,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative py-20 sm:py-28 bg-surface/82 backdrop-blur-[3px] border-b border-border overflow-x-clip"
+      className="relative py-20 sm:py-28 bg-surface backdrop-blur-[4px] border-b border-border overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
